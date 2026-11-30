@@ -1,4 +1,4 @@
-const CACHE_NAME = 'schmerz-trainer-v2';
+const CACHE_NAME = 'schmerz-trainer-v3';
 const ASSETS = [
   './',
   './index.html',
