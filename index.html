@@ -34,6 +34,7 @@
 :root {
   --teal: #0d7377;
   --teal-dark: #0a5c5f;
+  --teal-ink: #0a5c5f;
   --teal-soft: #d6ecec;
   --teal-light: #e6f3f3;
   --bg: #f6f8f7;
@@ -43,26 +44,44 @@
   --body: #2d3d3d;
   --muted: #6b7b7b;
   --border: #e4eae9;
-  --green: #639922;
-  --green-soft: #EAF3DE;
-  --red: #d14a4a;
-  --red-soft: #fdebeb;
-  --warm: #d97706;
-  --warm-soft: #fef3c7;
+  --ok: #639922;
+  --ok-soft: #eaf3de;
+  --ok-ink: #2d6a0a;
+  --warn: #d97706;
+  --warn-soft: #fef3c7;
+  --warn-ink: #92400e;
+  --err: #dc2626;
+  --err-soft: #fee2e2;
+  --err-ink: #991b1b;
+  --shadow-card: 0 1px 0 rgba(0,0,0,.02), 0 12px 28px rgba(13,24,24,.08);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.08);
+  color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   html:not(.light) {
+    --teal-ink: #6fd0ca;
     --bg: #0a1414; --bg2: #0f1c1c; --card: #14252a;
-    --ink: #eef2f1; --body: #b8c2c1; --muted: #7c8b8a; --border: #1f3030;
-    --teal-light: #1a3033; --teal-soft: #1e3d3f;
-    --green-soft: #1f3018; --red-soft: #3a1818; --warm-soft: #3a2812;
+    --ink: #eef2f1; --body: #b8c2c1; --muted: #8a9998;
+    --border: #1f3030; --teal-light: #1a3033; --teal-soft: #1e3d3f;
+    --ok: #7cc243; --ok-soft: #13301c; --ok-ink: #a6dc7c;
+    --warn: #f59e0b; --warn-soft: #3a2812; --warn-ink: #fcd38a;
+    --err: #f87171; --err-soft: #3a1515; --err-ink: #fca5a5;
+    --shadow-card: 0 1px 0 rgba(0,0,0,.4), 0 12px 28px rgba(0,0,0,.35);
+    --shadow-sm: 0 1px 3px rgba(0,0,0,.4);
+    color-scheme: dark;
   }
 }
 html.dark {
+  --teal-ink: #6fd0ca;
   --bg: #0a1414; --bg2: #0f1c1c; --card: #14252a;
-  --ink: #eef2f1; --body: #b8c2c1; --muted: #7c8b8a; --border: #1f3030;
-  --teal-light: #1a3033; --teal-soft: #1e3d3f;
-  --green-soft: #1f3018; --red-soft: #3a1818; --warm-soft: #3a2812;
+  --ink: #eef2f1; --body: #b8c2c1; --muted: #8a9998;
+  --border: #1f3030; --teal-light: #1a3033; --teal-soft: #1e3d3f;
+  --ok: #7cc243; --ok-soft: #13301c; --ok-ink: #a6dc7c;
+  --warn: #f59e0b; --warn-soft: #3a2812; --warn-ink: #fcd38a;
+  --err: #f87171; --err-soft: #3a1515; --err-ink: #fca5a5;
+  --shadow-card: 0 1px 0 rgba(0,0,0,.4), 0 12px 28px rgba(0,0,0,.35);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.4);
+  color-scheme: dark;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html, body { height: 100%; }
@@ -76,297 +95,197 @@ body {
   touch-action: manipulation;
 }
 button { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
 .app {
   max-width: 720px; margin: 0 auto;
   min-height: 100vh; min-height: 100dvh;
   padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom);
-  display: flex; flex-direction: column; gap: 14px;
+  display: flex; flex-direction: column; gap: 12px;
 }
+.ic { width: 18px; height: 18px; flex-shrink: 0; display: block; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+/* Header */
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 12px; padding: 14px 0 4px;
+}
+.brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.brand .logo { width: 42px; height: 42px; flex-shrink: 0; filter: drop-shadow(0 3px 6px rgba(13,115,119,.22)); }
+.brand-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.brand-name { margin: 0; font-size: 18px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; line-height: 1.15; }
+.brand-sub { margin: 0; font-size: 12px; color: var(--muted); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .icon-btn {
-  width: 44px; height: 44px;
-  border-radius: 10px;
-  background: var(--card);
-  border: 1px solid var(--border);
+  width: 44px; height: 44px; border-radius: 12px;
+  background: var(--card); border: 1px solid var(--border);
   display: grid; place-items: center;
   color: var(--body); cursor: pointer; flex-shrink: 0;
 }
+.icon-btn:active { background: var(--teal-light); }
 
-.learn-card {
-  background: var(--teal-light);
-  border-radius: 14px;
-  padding: 14px 16px;
-  font-size: 13px; line-height: 1.55;
+/* Modus-Umschalter (Lernen / Probieren / Test) */
+.mode-seg {
+  display: flex; gap: 3px; padding: 3px;
+  background: var(--bg2); border-radius: 12px;
 }
-.learn-card strong { color: var(--ink); font-weight: 600; }
-
-/* Modul-Tabs */
-.mod-tabs {
-  display: flex;
-  background: var(--bg2);
-  border-radius: 11px;
-  padding: 3px; gap: 2px;
-}
-.mod-tab {
-  flex: 1; padding: 12px 6px;
-  min-height: 50px;
-  border-radius: 8px; background: transparent; border: 0;
-  font-size: 13px; font-weight: 600; color: var(--muted);
-  cursor: pointer; transition: all .15s;
-  display: flex; flex-direction: column;
-  justify-content: center;
-  align-items: center; gap: 2px; line-height: 1.15;
-  -webkit-user-select: none; user-select: none;
-}
-.mod-tab small { font-size: 10px; font-weight: 500; opacity: .65; }
-.mod-tab.active {
-  background: var(--card); color: var(--ink);
-  box-shadow: 0 1px 3px rgba(0,0,0,.08), 0 0 0 1px var(--border);
-}
-.mod-tab.active small { opacity: .8; }
-
-/* Top-Bar mit Titel + Mode-Dropdown + Theme-Toggle */
-.topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-  padding-top: 24px;
-  margin-bottom: 18px;
-}
-.topbar-title h1 {
-  margin: 0;
-  font-size: 22px;
-  color: var(--ink);
-  letter-spacing: -.015em;
-  line-height: 1.1;
-}
-.topbar-title p {
-  margin: 5px 0 0;
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 1.3;
-}
-.topbar-actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-}
-
-/* Mode-Dropdown (Lernen/Probieren/Test) */
-.mode-dropdown { position: relative; }
-.mode-trigger {
-  height: 44px;
-  border-radius: 10px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  padding: 0 12px 0 16px;
-  font-size: 13px; font-weight: 600;
-  color: var(--body);
-  cursor: pointer;
-  display: flex; align-items: center; gap: 6px;
-  letter-spacing: -.01em;
+.mode-seg button {
+  flex: 1; min-height: 44px; padding: 4px 6px;
+  border: 0; border-radius: 9px; background: transparent;
+  font-size: 14px; font-weight: 700; color: var(--muted);
+  letter-spacing: -.01em; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1px; line-height: 1.15;
   transition: background .15s, color .15s;
   -webkit-user-select: none; user-select: none;
 }
-.mode-trigger:hover { background: var(--bg2); color: var(--ink); }
-.mode-trigger svg { transition: transform .15s; opacity: .65; }
-.mode-dropdown.open .mode-trigger svg { transform: rotate(180deg); }
-.mode-menu {
-  position: absolute;
-  top: calc(100% + 6px);
-  right: 0;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  box-shadow: 0 8px 24px rgba(0,0,0,.12);
-  padding: 4px;
-  min-width: 130px;
-  display: none;
-  z-index: 50;
+.mode-seg button small { display: none; font-size: 10px; font-weight: 500; }
+.mode-seg button.active { background: var(--teal); color: #fff; box-shadow: 0 2px 8px rgba(13,115,119,.25); }
+.mode-seg button:disabled { cursor: not-allowed; color: var(--muted); opacity: .6; }
+.mode-seg button:disabled small { display: block; }
+
+/* Modul-Tabs */
+.mod-tabs {
+  display: flex; background: var(--bg2);
+  border-radius: 12px; padding: 3px; gap: 3px;
 }
-.mode-dropdown.open .mode-menu { display: block; }
-.mode-menu button {
-  display: block;
-  width: 100%;
-  text-align: left;
-  background: transparent;
-  border: 0;
-  padding: 9px 12px;
-  font-size: 13px; font-weight: 600;
-  color: var(--body);
-  border-radius: 6px;
-  cursor: pointer;
-  letter-spacing: -.01em;
+.mod-tab {
+  flex: 1; padding: 8px 6px; min-height: 48px;
+  border-radius: 9px; background: transparent; border: 0;
+  font-size: 13px; font-weight: 700; color: var(--muted);
+  cursor: pointer; transition: all .15s;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  gap: 2px; line-height: 1.15;
+  -webkit-user-select: none; user-select: none;
 }
-.mode-menu button:hover { background: var(--bg2); }
-.mode-menu button.active {
-  background: var(--teal-light);
-  color: var(--teal-dark);
-}
+.mod-tab small { font-size: 10px; font-weight: 500; opacity: .75; }
+.mod-tab.active { background: var(--card); color: var(--ink); box-shadow: var(--shadow-sm), 0 0 0 1px var(--border); }
+.mod-tab.active small { opacity: .85; }
 
 /* Allgemeine Card */
 .card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 16px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 16px;
 }
+
+/* Hinweis-Karte (Cut-off) */
+.hint-card {
+  position: relative;
+  background: var(--warn-soft);
+  border: 1px solid color-mix(in srgb, var(--warn) 25%, transparent);
+  border-radius: 14px;
+  padding: 13px 44px 13px 16px;
+  font-size: 13px; line-height: 1.55; color: var(--body);
+  margin-bottom: 10px;
+}
+.hint-card strong { color: var(--ink); font-weight: 700; }
+.hint-close {
+  position: absolute; top: 2px; right: 2px;
+  width: 40px; height: 40px; border-radius: 10px;
+  background: none; border: 0; padding: 0;
+  display: grid; place-items: center;
+  color: var(--muted); cursor: pointer; opacity: .75;
+}
+.hint-close:hover { opacity: 1; }
+.hint-close .ic { width: 16px; height: 16px; }
 
 /* Lern-Inhalte: Item-Cards */
 .item-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 14px 16px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 14px 16px;
 }
 .item-card-head {
-  display: flex; align-items: baseline; gap: 10px;
-  margin-bottom: 6px; flex-wrap: wrap;
+  display: flex; align-items: baseline; gap: 6px 10px;
+  margin-bottom: 8px; flex-wrap: wrap;
 }
-.item-card-name {
-  font-size: 16px; font-weight: 800;
-  color: var(--ink); letter-spacing: -.01em;
-}
+.item-card-name { font-size: 16px; font-weight: 800; color: var(--ink); letter-spacing: -.01em; line-height: 1.3; }
 .item-card-tag {
-  font-size: 11px; font-weight: 600;
-  color: var(--teal-dark);
-  background: var(--teal-light);
-  padding: 2px 8px; border-radius: 999px;
-  letter-spacing: .02em;
+  font-size: 11px; font-weight: 600; line-height: 1.35;
+  color: var(--teal-ink); background: var(--teal-light);
+  padding: 3px 8px; border-radius: 8px; letter-spacing: .01em;
 }
-.item-card-text {
-  font-size: 13px; line-height: 1.55; color: var(--body);
-  margin: 0;
-}
+.item-card-text { font-size: 13.5px; line-height: 1.55; color: var(--body); margin: 0; }
 .item-card-text strong { color: var(--ink); font-weight: 600; }
-.item-card-source {
-  margin: 8px 0 0;
-  font-size: 11px; line-height: 1.45;
-  color: var(--muted);
-  font-style: italic;
-}
+.item-card-source { margin: 8px 0 0; font-size: 11px; line-height: 1.45; color: var(--muted); font-style: italic; }
 .item-card-note {
-  margin: 8px 0 0;
-  background: var(--warm-soft);
-  border-left: 3px solid var(--warm);
-  border-radius: 6px;
-  padding: 8px 10px;
-  font-size: 12px; line-height: 1.45;
-  color: var(--body);
-  font-style: normal;
+  margin: 10px 0 0;
+  background: var(--warn-soft);
+  border: 1px solid color-mix(in srgb, var(--warn) 25%, transparent);
+  border-radius: 10px; padding: 9px 12px;
+  font-size: 12.5px; line-height: 1.5; color: var(--body); font-style: normal;
 }
 .item-card-note strong { color: var(--ink); font-weight: 700; }
-.items-list {
-  display: flex; flex-direction: column; gap: 10px;
-}
+.items-list { display: flex; flex-direction: column; gap: 10px; }
 
 /* Quiz-Bereich */
 .quiz-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 20px;
-  display: flex; flex-direction: column; gap: 16px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 18px 16px;
+  box-shadow: var(--shadow-card);
+  display: flex; flex-direction: column; gap: 14px;
 }
 .quiz-meta {
-  display: flex; align-items: center;
-  gap: 10px; font-size: 13px; color: var(--muted);
-  flex-wrap: wrap;
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px; color: var(--muted); flex-wrap: wrap;
 }
 .quiz-meta strong { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
 .quiz-points { margin-left: auto; }
-.quiz-bar {
-  height: 6px; background: var(--bg2);
-  border-radius: 999px; overflow: hidden; margin-top: 8px;
-}
-.quiz-fill {
-  height: 100%; background: var(--teal);
-  border-radius: 999px; transition: width .3s ease;
-}
-.quiz-text {
-  font-size: 16px; line-height: 1.55;
-  color: var(--ink); margin: 0;
-}
+.quiz-bar { height: 6px; background: var(--bg2); border-radius: 999px; overflow: hidden; margin-top: 8px; }
+.quiz-fill { height: 100%; background: var(--teal); border-radius: 999px; transition: width .3s ease; }
+.quiz-text { font-size: 16px; line-height: 1.55; color: var(--ink); margin: 0; }
 .quiz-text strong { font-weight: 700; }
-.quiz-text em { color: var(--teal-dark); font-style: italic; font-weight: 600; }
-.quiz-question {
-  font-size: 13px; color: var(--muted);
-  font-style: italic; margin: -4px 0 0;
-}
+.quiz-text em { color: var(--teal-ink); font-style: italic; font-weight: 600; }
+.quiz-question { font-size: 13px; color: var(--muted); font-weight: 600; margin: -4px 0 0; }
 
 /* === Probieren-Modus: interaktive Skalen === */
-.try-zone {
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px dashed var(--border);
-}
+.try-zone { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); }
 .try-prompt {
-  margin: 0 0 8px;
-  font-size: 11px;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: .8px;
-  font-weight: 700;
+  margin: 0 0 8px; font-size: 11px; color: var(--muted);
+  text-transform: uppercase; letter-spacing: .08em; font-weight: 700;
 }
 /* NRS */
 .nrs-row { display: grid; grid-template-columns: repeat(11, 1fr); gap: 3px; }
 .nrs-btn {
-  border: 0; border-radius: 6px;
-  padding: 12px 0;
-  font-size: 13px; font-weight: 700; color: var(--ink);
+  border: 0; border-radius: 8px; min-height: 44px; padding: 12px 0;
+  font-size: 13px; font-weight: 700; color: #0b1818;
   cursor: pointer; transition: transform .1s;
 }
 .nrs-btn:active { transform: scale(.94); }
-.nrs-btn.selected { outline: 3px solid var(--teal-dark); outline-offset: 1px; }
-.nrs-labels {
-  display: flex; justify-content: space-between;
-  font-size: 10px; color: var(--muted);
-  margin: 4px 2px 0;
-}
+.nrs-btn.selected { outline: 3px solid var(--teal-ink); outline-offset: 1px; }
+.nrs-labels { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); margin: 4px 2px 0; }
 /* VAS */
 .vas-line {
   position: relative; height: 6px;
   background: linear-gradient(to right, #cfeac0, #ffe5a0, #f8b7b7);
-  border-radius: 3px;
-  margin: 22px 8px 6px;
+  border-radius: 3px; margin: 22px 8px 6px;
 }
 .vas-thumb {
   position: absolute; top: 50%; left: 50%;
   transform: translate(-50%, -50%);
   width: 26px; height: 26px;
-  background: var(--card);
-  border: 3px solid var(--teal-dark);
-  border-radius: 50%;
+  background: var(--card); border: 3px solid var(--teal-ink); border-radius: 50%;
   cursor: grab; touch-action: none;
   box-shadow: 0 2px 5px rgba(0,0,0,.18);
 }
 .vas-thumb:active { cursor: grabbing; }
-.vas-labels {
-  display: flex; justify-content: space-between;
-  font-size: 11px; color: var(--body); font-weight: 600;
-  margin: 0 4px;
-}
+.vas-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--body); font-weight: 600; margin: 0 4px; }
 /* VRS */
-.vrs-stack { display: flex; flex-direction: column; gap: 5px; }
+.vrs-stack { display: flex; flex-direction: column; gap: 6px; }
 .vrs-btn {
-  background: var(--bg2); border: 2px solid transparent;
-  border-radius: 10px; padding: 11px 14px;
+  background: var(--bg2); border: 1.5px solid transparent;
+  border-radius: 12px; min-height: 44px; padding: 11px 14px;
   font-size: 14px; font-weight: 700; color: var(--ink);
   cursor: pointer; text-align: left;
   display: flex; justify-content: space-between; align-items: center;
   transition: all .15s;
 }
 .vrs-btn:active { transform: scale(.98); }
-.vrs-btn.selected { background: var(--teal); color: white; border-color: var(--teal-dark); }
+.vrs-btn.selected { background: var(--teal-light); border-color: var(--teal); color: var(--teal-ink); }
 .vrs-equiv { font-size: 11px; font-weight: 600; color: var(--muted); }
-.vrs-btn.selected .vrs-equiv { color: rgba(255,255,255,.85); }
 /* Smiley */
 .smiley-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-bottom: 4px; }
 .smiley-btn {
-  background: transparent; border: 2px solid transparent;
-  border-radius: 12px; padding: 4px 2px;
+  background: transparent; border: 1.5px solid transparent;
+  border-radius: 12px; min-height: 48px; padding: 4px 2px;
   cursor: pointer; transition: all .15s;
 }
 .smiley-btn:active { transform: scale(.94); }
@@ -376,96 +295,81 @@ button { font: inherit; color: inherit; }
 .score-item { border-bottom: 1px solid var(--border); padding: 10px 0; }
 .score-item:last-of-type { border-bottom: 0; }
 .score-item h4 { margin: 0 0 6px; font-size: 13px; font-weight: 700; color: var(--ink); }
-.score-options { display: flex; flex-direction: column; gap: 4px; }
+.score-options { display: flex; flex-direction: column; gap: 6px; }
 .score-opt {
-  background: var(--bg2); border: 2px solid transparent;
-  border-radius: 8px; padding: 8px 10px;
-  cursor: pointer; display: flex; align-items: flex-start; gap: 8px;
-  transition: all .15s;
+  background: var(--bg2); border: 1.5px solid transparent;
+  border-radius: 12px; min-height: 44px; padding: 8px 10px;
+  cursor: pointer; display: flex; align-items: center; gap: 10px;
+  text-align: left; transition: all .15s;
 }
 .score-opt:active { transform: scale(.99); }
 .score-opt.selected { background: var(--teal-light); border-color: var(--teal); }
 .score-opt .pts {
-  flex: 0 0 22px;
-  background: var(--card); border: 1px solid var(--border);
-  border-radius: 5px;
-  font-weight: 800; font-size: 12px; text-align: center;
-  padding: 3px 0; color: var(--ink);
+  flex: 0 0 28px; height: 28px; display: grid; place-items: center;
+  background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+  font-weight: 800; font-size: 13px; color: var(--ink);
 }
-.score-opt.selected .pts { background: var(--teal); color: white; border-color: var(--teal-dark); }
+.score-opt.selected .pts { background: var(--teal); color: #fff; border-color: var(--teal); }
 .score-opt .label { font-size: 12px; line-height: 1.4; color: var(--body); }
-/* Live-Result innerhalb einer Skala */
+.score-opt.selected .label { color: var(--ink); }
+/* Ergebnis innerhalb einer Skala */
 .result-mini {
   margin-top: 12px;
-  background: linear-gradient(135deg, var(--teal), var(--teal-dark));
-  color: white;
-  border-radius: 10px;
-  padding: 10px 14px;
-  font-size: 13px; line-height: 1.4;
+  background: var(--teal-light);
+  border: 1px solid color-mix(in srgb, var(--teal) 30%, transparent);
+  color: var(--body); border-radius: 14px;
+  padding: 12px 14px; font-size: 13px; line-height: 1.45;
 }
-.result-mini .rm-num { font-weight: 800; font-size: 16px; }
-.result-mini .rm-text { opacity: .92; margin-top: 2px; display: block; }
+.result-mini.ok   { background: var(--ok-soft);   border-color: color-mix(in srgb, var(--ok) 35%, transparent); }
+.result-mini.warn { background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 35%, transparent); }
+.result-mini.err  { background: var(--err-soft);  border-color: color-mix(in srgb, var(--err) 35%, transparent); }
+.result-mini .rm-num { font-weight: 800; font-size: 16px; color: var(--ink); letter-spacing: -.01em; display: block; }
+.result-mini .rm-text { margin-top: 2px; display: block; }
 .try-reset {
-  margin-top: 8px;
-  background: transparent; border: 1px solid var(--border);
-  border-radius: 8px; padding: 7px 10px;
-  color: var(--muted); font-size: 12px; font-weight: 600;
-  cursor: pointer; width: 100%;
+  margin-top: 8px; width: 100%; min-height: 44px;
+  background: transparent; border: 1px solid var(--border); border-radius: 12px;
+  padding: 8px 12px; color: var(--muted); font-size: 13px; font-weight: 600;
+  cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
 }
+.try-reset .ic { width: 15px; height: 15px; }
 .try-reset:hover { background: var(--bg2); color: var(--body); }
 
 /* Auswerten-Button (Ergebnis erst auf Klick) */
 .try-reveal {
-  margin-top: 12px;
-  background: var(--teal); color: white; border: 0;
-  border-radius: 12px; padding: 14px 16px;
-  font-size: 14px; font-weight: 700; cursor: pointer;
-  width: 100%;
-  letter-spacing: -.01em;
+  margin-top: 12px; width: 100%; min-height: 48px;
+  background: var(--teal); color: #fff; border: 0;
+  border-radius: 14px; padding: 12px 16px;
+  font-size: 14px; font-weight: 700; letter-spacing: -.01em; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   transition: background .15s, opacity .15s;
 }
 .try-reveal:hover { background: var(--teal-dark); }
-.try-reveal:disabled {
-  background: var(--bg2); color: var(--muted);
-  cursor: not-allowed;
-}
+.try-reveal:disabled { background: var(--bg2); color: var(--muted); cursor: not-allowed; }
 
 /* === Größere Touch-Targets im Probieren-Modus (Bedside-tauglich) === */
 .item-card[data-try] { padding: 16px 14px; }
 .item-card[data-try] .item-card-name { font-size: 17px; }
-.item-card[data-try] .try-zone {
-  margin-top: 14px;
-  padding-top: 14px;
-}
-.item-card[data-try] .nrs-btn { padding: 18px 0; font-size: 15px; border-radius: 8px; }
+.item-card[data-try] .try-zone { margin-top: 14px; padding-top: 14px; }
+.item-card[data-try] .nrs-btn { padding: 16px 0; font-size: 15px; }
 .item-card[data-try] .nrs-labels { font-size: 11px; margin: 6px 4px 0; }
 .item-card[data-try] .smiley-btn svg { max-width: 80px; }
 .item-card[data-try] .smiley-btn { padding: 8px 4px; }
-.item-card[data-try] .vrs-btn {
-  padding: 16px 18px; font-size: 16px;
-  border-radius: 12px;
-}
+.item-card[data-try] .vrs-btn { min-height: 52px; padding: 12px 18px; font-size: 16px; }
 .item-card[data-try] .vrs-equiv { font-size: 12px; }
 .item-card[data-try] .vas-line { height: 8px; margin: 28px 12px 8px; }
 .item-card[data-try] .vas-thumb { width: 32px; height: 32px; }
 .item-card[data-try] .vas-labels { font-size: 13px; }
 .item-card[data-try] .score-item { padding: 14px 0; }
 .item-card[data-try] .score-item h4 { font-size: 14px; margin-bottom: 8px; }
-.item-card[data-try] .score-opt { padding: 12px 14px; gap: 10px; border-radius: 10px; }
-.item-card[data-try] .score-opt .pts { flex: 0 0 28px; padding: 6px 0; font-size: 14px; }
+.item-card[data-try] .score-opt { padding: 10px 12px; }
 .item-card[data-try] .score-opt .label { font-size: 14px; }
-.item-card[data-try] .result-mini {
-  padding: 16px 18px; font-size: 15px;
-  border-radius: 12px;
-}
-.item-card[data-try] .result-mini .rm-num { font-size: 20px; }
+.item-card[data-try] .result-mini { padding: 14px 16px; font-size: 14px; }
+.item-card[data-try] .result-mini .rm-num { font-size: 18px; }
 .item-card[data-try] .try-prompt { font-size: 12px; }
 
 /* Quiz-Antwortbuttons (variiert je Modul) */
-.options {
-  display: grid; gap: 8px;
-  grid-template-columns: 1fr 1fr;
-}
+.options { display: grid; gap: 8px; grid-template-columns: 1fr 1fr; }
 .options.three { grid-template-columns: 1fr 1fr 1fr; }
 .options.six { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 480px) {
@@ -474,160 +378,141 @@ button { font: inherit; color: inherit; }
   .options.three { grid-template-columns: 1fr; }
 }
 .opt-btn {
-  background: var(--bg2);
-  border: 2px solid transparent;
-  border-radius: 12px;
-  padding: 10px 12px;
+  background: var(--bg2); border: 1.5px solid transparent;
+  border-radius: 12px; min-height: 52px; padding: 8px 12px;
   cursor: pointer; text-align: left;
-  display: flex; align-items: center; gap: 8px;
-  transition: all .15s;
+  display: flex; align-items: center; gap: 10px;
+  transition: background .15s, border-color .15s, opacity .15s;
   -webkit-user-select: none; user-select: none;
-  min-width: 0;
+  min-width: 0; position: relative;
 }
+.opt-btn:active { transform: scale(.985); }
 .opt-abbr {
-  flex-shrink: 0;
-  width: 34px; height: 34px;
-  border-radius: 10px;
-  background: var(--card); color: var(--ink);
+  flex-shrink: 0; width: 36px; height: 34px;
+  border-radius: 9px; background: var(--card); color: var(--ink);
   font-weight: 800; font-size: 12px;
   display: grid; place-items: center;
-  border: 1px solid var(--border);
-  letter-spacing: -.02em;
+  border: 1px solid var(--border); letter-spacing: -.02em;
 }
 .opt-name {
-  font-size: 13px; font-weight: 600;
-  color: var(--body); line-height: 1.25;
+  font-size: 13.5px; font-weight: 600; color: var(--body); line-height: 1.25;
   min-width: 0; flex: 1;
-  overflow-wrap: anywhere;
-  hyphens: auto;
-  -webkit-hyphens: auto;
+  overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto;
 }
+.opt-mark { flex-shrink: 0; width: 17px; height: 17px; display: none; }
+.opt-mark svg { width: 17px; height: 17px; display: block; }
+.opt-alt { flex-shrink: 0; display: none; font-size: 11px; font-weight: 600; color: var(--muted); white-space: nowrap; }
 @media (max-width: 380px) {
-  .opt-name { font-size: 12px; }
-  .opt-abbr { width: 30px; height: 30px; font-size: 11px; }
-  .opt-btn { padding: 9px 10px; gap: 7px; }
+  .opt-name { font-size: 12.5px; }
+  .opt-abbr { width: 32px; height: 30px; font-size: 11px; }
+  .opt-btn { padding: 8px 10px; gap: 8px; }
 }
-.opt-btn.active {
-  background: var(--teal); border-color: var(--teal);
-  box-shadow: 0 4px 12px rgba(13,115,119,.22);
-}
-.opt-btn.active .opt-abbr {
-  background: white; color: var(--teal-dark); border-color: white;
-}
-.opt-btn.active .opt-name { color: white; }
-.opt-btn.correct {
-  background: var(--green-soft); border-color: var(--green);
-}
-.opt-btn.correct .opt-abbr { background: var(--green); color: white; border-color: var(--green); }
-.opt-btn.correct .opt-name { color: var(--ink); font-weight: 700; }
-.opt-btn.wrong {
-  background: var(--red-soft); border-color: var(--red);
-}
-.opt-btn.wrong .opt-abbr { background: var(--red); color: white; border-color: var(--red); }
-.opt-btn.wrong .opt-name { color: var(--ink); }
-.opt-btn.also-correct {
-  background: var(--green-soft); border-color: var(--green);
-  opacity: .65;
-}
-.opt-btn.also-correct .opt-abbr { background: var(--green); color: white; border-color: var(--green); }
+.opt-btn.active { background: var(--teal-light); border-color: var(--teal); }
+.opt-btn.active .opt-abbr { background: var(--teal); color: #fff; border-color: var(--teal); }
+.opt-btn.active .opt-name { color: var(--ink); }
+/* nach dem Prüfen */
+.options.checked .opt-btn { cursor: default; transform: none; }
+.opt-btn.is-ok   { background: var(--ok-soft);  border-color: color-mix(in srgb, var(--ok) 35%, transparent); }
+.opt-btn.is-bad  { background: var(--err-soft); border-color: color-mix(in srgb, var(--err) 35%, transparent); }
+.opt-btn.is-miss { background: var(--card); border: 1.5px dashed color-mix(in srgb, var(--ok) 50%, transparent); }
+.opt-btn.is-ok .opt-name, .opt-btn.is-bad .opt-name, .opt-btn.is-miss .opt-name { color: var(--ink); }
+.opt-btn.is-ok .opt-mark, .opt-btn.is-bad .opt-mark, .opt-btn.is-miss .opt-mark { display: block; }
+.opt-btn.is-ok .opt-mark, .opt-btn.is-miss .opt-mark { color: var(--ok); }
+.opt-btn.is-bad .opt-mark { color: var(--err); }
+.opt-btn.is-miss .opt-mark { opacity: .7; }
+.opt-btn.is-alt .opt-alt { display: inline; }
+.opt-btn.is-dim { opacity: .5; }
 
+/* Haupt-Aktions-Button */
 .submit-btn {
-  background: var(--teal); color: white; border: 0;
-  border-radius: 12px; padding: 14px 18px;
-  font-size: 15px; font-weight: 700; cursor: pointer;
-  letter-spacing: -.01em; transition: all .15s; width: 100%;
+  width: 100%; min-height: 52px; padding: 13px 16px;
+  background: var(--teal); color: #fff; border: 0; border-radius: 14px;
+  font-size: 15px; font-weight: 700; letter-spacing: -.01em; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  transition: background .15s, opacity .15s;
 }
 .submit-btn:hover { background: var(--teal-dark); }
-.submit-btn:disabled { background: var(--bg2); color: var(--muted); cursor: not-allowed; }
+.submit-btn:disabled { background: var(--bg2); color: var(--muted); cursor: not-allowed; font-weight: 600; }
+.submit-btn.secondary { background: var(--bg2); color: var(--body); border: 1px solid var(--border); }
+.submit-btn.secondary:hover { background: var(--teal-light); }
 
-.quiz-feedback {
-  border-top: 1px solid var(--border);
-  padding-top: 14px;
-  font-size: 14px; line-height: 1.55;
-  color: var(--body);
+/* Ergebniskarte nach "Antwort prüfen" */
+.res {
+  border-radius: 14px; border: 1px solid var(--border);
+  padding: 13px 14px; display: flex; flex-direction: column; gap: 6px;
+  animation: fadeInUp .3s ease both;
 }
-.quiz-feedback strong { color: var(--ink); font-weight: 600; }
+.res.ok   { background: var(--ok-soft);   border-color: color-mix(in srgb, var(--ok) 35%, transparent); }
+.res.warn { background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 35%, transparent); }
+.res.err  { background: var(--err-soft);  border-color: color-mix(in srgb, var(--err) 35%, transparent); }
+.res-head { display: flex; align-items: center; gap: 9px; }
+.res-head svg { width: 17px; height: 17px; flex-shrink: 0; }
+.res.ok .res-head svg { color: var(--ok); }
+.res.warn .res-head svg { color: var(--warn); }
+.res.err .res-head svg { color: var(--err); }
+.res-title { font-size: 15px; font-weight: 800; color: var(--ink); letter-spacing: -.01em; line-height: 1.25; }
+.res-body { font-size: 14px; line-height: 1.55; color: var(--body); }
+.res-body strong { color: var(--ink); font-weight: 700; }
+.res-body em { font-style: italic; }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-/* End-Karte */
+/* Auswertungskarte am Testende */
 .end-card {
-  background: linear-gradient(135deg, var(--teal), var(--teal-dark));
-  color: white;
-  border-radius: 18px;
-  padding: 22px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 22px 18px 18px;
+  box-shadow: var(--shadow-card);
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
   text-align: center;
-  box-shadow: 0 8px 24px rgba(13,115,119,.25);
 }
-.end-score {
-  font-size: 48px; font-weight: 800;
-  letter-spacing: -.03em; line-height: 1;
-  margin-bottom: 4px;
-}
-.end-score-label { font-size: 13px; opacity: .85; margin-bottom: 18px; }
-.end-rating { font-size: 16px; font-weight: 700; margin-bottom: 18px; }
-.end-restart {
-  background: white; color: var(--teal-dark); border: 0;
-  border-radius: 12px; padding: 12px 22px;
-  font-size: 14px; font-weight: 700; cursor: pointer;
-}
-
-/* Praxis-Hinweis */
-.note-card {
-  background: var(--teal-light);
-  border-radius: 14px;
-  padding: 14px 16px;
-  display: flex; gap: 12px; align-items: flex-start;
-}
-.note-icon {
-  flex-shrink: 0;
-  width: 28px; height: 28px;
-  border-radius: 50%;
-  background: var(--teal); color: white;
-  display: grid; place-items: center;
-  font-weight: 800; font-style: italic;
-  font-family: "Iowan Old Style", "Palatino", Georgia, serif;
-  font-size: 15px;
-}
-.note-body { font-size: 13px; line-height: 1.55; }
-.note-body strong { color: var(--ink); font-weight: 600; }
+.end-kicker { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.end-score { font-size: 44px; font-weight: 800; letter-spacing: -.03em; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+.end-score small { font-size: 22px; color: var(--muted); font-weight: 700; }
+.end-score-label { font-size: 13px; color: var(--muted); margin-top: -6px; }
+.end-dots { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; max-width: 260px; }
+.end-dots i { width: 10px; height: 10px; border-radius: 3px; background: var(--border); display: block; }
+.end-dots i.ok { background: var(--ok); } .end-dots i.warn { background: var(--warn); } .end-dots i.err { background: var(--err); }
+.end-rating { font-size: 15px; font-weight: 600; color: var(--ink); line-height: 1.45; max-width: 300px; }
+.end-actions { display: flex; flex-direction: column; gap: 8px; width: 100%; margin-top: 4px; }
 
 .footer {
   text-align: center; font-size: 11px; color: var(--muted);
-  padding: 4px 0 14px; letter-spacing: .02em; line-height: 1.7;
+  padding: 10px 4px 16px; line-height: 1.6; margin-top: auto;
 }
-.footer a {
-  color: var(--muted);
-  text-decoration: none;
-  transition: opacity .15s;
-}
-.footer a:hover {
-  opacity: .65;
+.footer-note { margin: 0 auto 10px; max-width: 520px; line-height: 1.55; }
+.footer-note strong { font-weight: 600; color: var(--muted); }
+.footer a { color: var(--muted); text-decoration: none; transition: opacity .15s; }
+.footer a:hover { opacity: .65; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 </style>
 </head>
 <body>
 <div class="app">
 
+  <!-- Symbole im Stil von Lucide (https://lucide.dev), ISC-Lizenz, © Lucide Contributors -->
   <div class="topbar">
-    <div class="topbar-title">
-      <h1>Schmerz-Trainer</h1>
-      <p>Skalen · Anamnese · WHO-Stufenschema</p>
-    </div>
-    <div class="topbar-actions">
-      <div class="mode-dropdown" id="mode-dropdown">
-        <button class="mode-trigger" id="mode-trigger" type="button" aria-haspopup="menu" aria-expanded="false">
-          <span id="mode-label">Lernen</span>
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="mode-menu" id="mode-menu" role="menu">
-          <button class="active" data-mode="learn" type="button" role="menuitem">Lernen</button>
-          <button data-mode="try" type="button" data-only="skalen" role="menuitem">Probieren</button>
-          <button data-mode="test" type="button" role="menuitem">Test</button>
-        </div>
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="hd-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15a69f"/><stop offset="1" stop-color="#0c7d79"/></linearGradient></defs>
+        <rect width="64" height="64" rx="17" fill="url(#hd-bg)"/>
+        <g transform="translate(12 12) scale(1.6667)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M15 10V9"/><path d="M9 10V9"/><path d="M9 16a5 5 0 016 0"/></g>
+      </svg>
+      <div class="brand-text">
+        <h1 class="brand-name">Schmerz-Trainer</h1>
+        <p class="brand-sub">Schmerz erfassen und behandeln</p>
       </div>
-      <button class="icon-btn" id="theme-btn" aria-label="Farbschema umschalten">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-      </button>
     </div>
+    <button class="icon-btn" id="theme-btn" type="button" aria-label="Farbschema umschalten">
+      <svg id="theme-icon-sun" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <svg id="theme-icon-moon" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+
+  <div class="mode-seg" id="mode-menu" role="group" aria-label="Modus">
+    <button class="active" data-mode="learn" type="button" aria-pressed="true">Lernen</button>
+    <button data-mode="try" type="button" data-only="skalen" aria-pressed="false">Probieren<small>nur bei Skalen</small></button>
+    <button data-mode="test" type="button" aria-pressed="false">Test</button>
   </div>
 
   <div class="mod-tabs" id="mod-tabs" role="tablist">
@@ -638,14 +523,10 @@ button { font: inherit; color: inherit; }
 
   <div id="content"></div>
 
-  <div class="note-card">
-    <div class="note-icon">i</div>
-    <div class="note-body">
-      <strong>Lehr-Tool, kein klinischer Ersatz.</strong> Die Skalen-, Anamnese- und Therapie-Inhalte sind didaktisch vereinfacht — im Klinikalltag gelten der Hausstandard, die ärztliche Anordnung und individuelle Patientenfaktoren. Die Bewertungsbögen BESD und KUSS werden hier zur Veranschaulichung wiedergegeben (Quellen pro Skala im Lern-Modus); <strong>für die offizielle Pflegedokumentation am Patientenbett bitte den Originalbogen der Klinik verwenden</strong>.
-    </div>
-  </div>
-
   <div class="footer">
+    <p class="footer-note">
+      <strong>Lehr-Tool, kein klinischer Ersatz.</strong> Die Skalen-, Anamnese- und Therapie-Inhalte sind didaktisch vereinfacht — im Klinikalltag gelten der Hausstandard, die ärztliche Anordnung und individuelle Patientenfaktoren. Die Bewertungsbögen BESD und KUSS werden hier zur Veranschaulichung wiedergegeben (Quellen pro Skala im Lern-Modus); <strong>für die offizielle Pflegedokumentation am Patientenbett bitte den Originalbogen der Klinik verwenden</strong>.
+    </p>
     <a href="https://florianloyns.com/Impressum/">Impressum</a>
     &nbsp;·&nbsp;
     <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license">CC BY-SA 4.0</a>
@@ -664,10 +545,19 @@ if ('serviceWorker' in navigator) {
 (function() {
   const $ = id => document.getElementById(id);
 
+  // Symbol im Theme-Button: Sonne im Dunkelmodus (zurück zu hell), Mond im Hellmodus
+  function syncThemeIcon() {
+    const html = document.documentElement;
+    const isDark = html.classList.contains('dark') ||
+                   (!html.classList.contains('light') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    $('theme-icon-sun').style.display = isDark ? 'block' : 'none';
+    $('theme-icon-moon').style.display = isDark ? 'none' : 'block';
+  }
   try {
     const saved = localStorage.getItem('theme');
     if (saved) document.documentElement.classList.add(saved);
   } catch(e){}
+  syncThemeIcon();
   $('theme-btn').addEventListener('click', () => {
     const html = document.documentElement;
     const isDark = html.classList.contains('dark') ||
@@ -675,7 +565,21 @@ if ('serviceWorker' in navigator) {
     html.classList.remove('dark', 'light');
     html.classList.add(isDark ? 'light' : 'dark');
     try { localStorage.setItem('theme', isDark ? 'light' : 'dark'); } catch(e){}
+    syncThemeIcon();
   });
+  try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncThemeIcon); } catch(e){}
+
+  // SVG-Symbole (Lucide-Stil)
+  const ICON = {
+    check: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+    x:     '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+    checkThin: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+    half:  '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>',
+    arrow: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>',
+    redo:  '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>',
+    book:  '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+    chart: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>'
+  };
 
   // ===== Daten =====
 
@@ -683,45 +587,45 @@ if ('serviceWorker' in navigator) {
   const SKALEN_INFO = [
     { abbr: 'NRS', short: 'Numerische Skala', name: 'Numerische Rating-Skala',
       tag: 'orientierte Erwachsene',
-      text: 'Skala von <strong>0 (kein Schmerz)</strong> bis <strong>10 (stärkster vorstellbarer Schmerz)</strong>. Patient*in nennt eine Zahl. Standard für orientierte Erwachsene mit Zahlenverständnis. Schnell, gut für Verlaufsdokumentation.' },
+      text: 'Skala von <strong>0 (kein Schmerz)</strong> bis <strong>10 (stärkster vorstellbarer Schmerz)</strong>. Patient*in nennt eine Zahl. Standard für orientierte Erwachsene mit Zahlenverständnis. Schnell, gut für Verlaufsdokumentation. Frag getrennt nach dem Schmerz <strong>in Ruhe</strong> und <strong>bei Bewegung</strong> (z. B. Husten, Aufstehen). Ab welchem Wert gehandelt wird, vereinbarst du <strong>individuell</strong> mit der Patient*in (Interventionsgrenze, siehe oben).' },
     { abbr: 'VAS', short: 'Visuelle Analogskala', name: 'Visuelle Analogskala',
-      tag: 'sprachunabhängig, Erwachsene',
-      text: 'Eine 10 cm lange Linie von „kein Schmerz" bis „stärkster vorstellbarer Schmerz". Patient*in markiert mit einem Schieber. Ideal bei Sprachbarrieren oder wenn Zahlen schwerfallen.',
+      tag: 'spracharm, Erwachsene',
+      text: 'Eine 10 cm lange Linie von „kein Schmerz" bis „stärkster vorstellbarer Schmerz". Patient*in stellt einen Schieber ein, du liest auf der Rückseite den Wert ab. Sie kommt mit wenig Sprache aus, wenn die beiden Endpunkte übersetzt oder gezeigt werden. Sie setzt aber <strong>gutes Sehen und Feinmotorik</strong> voraus, und manche Menschen (v. a. ältere) kommen damit schlechter zurecht als mit NRS oder VRS — die Fehlerquote ist höher.',
       source: 'Huskisson EC. <em>Measurement of pain.</em> Lancet. 1974;2(7889):1127–1131.' },
     { abbr: 'VRS', short: 'Verbale Skala', name: 'Verbale Rating-Skala',
       tag: 'kognitiv leicht eingeschränkt',
-      text: 'Wortbasierte Stufen: <strong>kein / leicht / mittel / stark / unerträglich</strong>. Patient*in wählt das passende Wort. Geeignet für ältere Menschen oder leichte kognitive Einschränkungen.',
-      note: '<strong>Achtung — Begriffsverwirrung:</strong> In manchen Lehrbüchern und Artikeln wird die VRS fälschlich wie die NRS beschrieben („auf einer Skala von 0–10…"). Das ist methodisch falsch: VRS arbeitet mit <strong>Wörtern</strong>, NRS mit <strong>Zahlen</strong>. Wenn dir das in einer Quelle begegnet, ist es ein Fehler in der Quelle.' },
-    { abbr: 'FPS', short: 'Smiley / Faces', name: 'Gesichterskala nach Hicks (FPS-R)',
+      text: 'Wortbasierte Stufen: <strong>kein / leicht / mäßig / stark / sehr stark</strong>. Patient*in wählt das passende Wort. Geeignet für ältere Menschen oder leichte kognitive Einschränkungen.',
+      note: '<strong>Achtung, nicht verwechseln:</strong> Bei der VRS wählt die Person ein <strong>Wort</strong>, bei der NRS nennt sie eine <strong>Zahl</strong> von 0 bis 10. Manche Lehrbücher hinterlegen den Wörtern zur Dokumentation Ziffern (z. B. 0–4) — das ist in Ordnung. Wird die VRS aber als „Skala von 0 bis 10" abgefragt, ist es in Wirklichkeit eine NRS.' },
+    { abbr: 'FPS', short: 'Smiley / Faces', name: 'Gesichterskala (angelehnt an FPS-R)',
       tag: 'Kinder ab 4, Demenz',
-      text: 'Sechs Gesichter von lächelnd bis weinend, mit den Werten 0/2/4/6/8/10. Kind zeigt auf das Gesicht, das den Schmerz beschreibt. Validiert ab <strong>ca. 4 Jahren</strong> (Hicks 2001). Werte ab 4 gelten als Hinweis auf <strong>mittelstarken bis starken Schmerz</strong> — eine harte Therapieschwelle wie bei der KUSS gibt es hier nicht, die Therapieentscheidung erfolgt klinisch im Kontext. Wichtig: nicht „glücklich/traurig" fragen, sondern nach <strong>Schmerz</strong>.',
+      text: 'Sechs Gesichter von entspannt (kein Schmerz) bis stark schmerzverzerrt, mit den Werten 0/2/4/6/8/10. Die FPS-R zeigt bewusst keine Tränen. Kind zeigt auf das Gesicht, das den Schmerz beschreibt. Validiert ab <strong>ca. 4 Jahren</strong> (Hicks 2001). Werte ab 4 gelten als Hinweis auf <strong>mittelstarken Schmerz</strong> — eine harte Therapieschwelle wie bei der KUSS gibt es hier nicht; maßgeblich ist die individuell vereinbarte Interventionsgrenze. Wichtig: nicht „glücklich/traurig" fragen, sondern nach <strong>Schmerz</strong>. Die Gesichter hier sind eine eigene Darstellung; die Original-Zeichnungen der FPS-R (IASP) sind urheberrechtlich geschützt und für den klinischen Einsatz kostenlos bei der IASP erhältlich.',
       source: 'Hicks CL et al. <em>The Faces Pain Scale–Revised: toward a common metric in pediatric pain measurement.</em> Pain. 2001;93(2):173–183.' },
     { abbr: 'BESD', short: 'Schmerz b. Demenz', name: 'Beurteilung Schmerzen bei Demenz',
-      tag: 'fortgeschrittene Demenz, Aphasie',
-      text: 'Fremdbeobachtungs-Skala — bewertet Atmung, Lautäußerungen, Mimik, Körpersprache und Reaktion auf Trost. Für Patient*innen, die <strong>nicht mehr verbal kommunizieren</strong> können (fortgeschrittene Demenz, schwere Aphasie).',
-      source: 'Basler HD, Hüger D, Kunz R, Luckmann J, Lukas A, Nikolaus T, Schuler MS. <em>Beurteilung von Schmerzen bei Demenz (BESD).</em> Schmerz. 2006;20(6):519–526. — Wiedergabe im Probieren-Modus zu didaktischen Zwecken; für die Pflegedokumentation den Originalbogen verwenden.' },
-    { abbr: 'KUSS', short: 'Säuglinge / Kleinkinder', name: 'Schmerzskala nach Büttner (KUSS)',
-      tag: 'Säuglinge, Kleinkinder, mehrfachbehindert',
-      text: 'Beobachtungsskala für <strong>Säuglinge und Kleinkinder bis 4 Jahre</strong> sowie für <strong>mehrfachbehinderte Patient:innen</strong>, die sich nicht äußern können. Bewertet Weinen, Mimik, Rumpfhaltung, Beinhaltung und motorische Unruhe. Beobachtungsdauer <strong>15 Sekunden</strong>. <strong>Für jede Variable nur eine Aussage zulässig.</strong> <strong>Cut-off bei 4</strong> — ab vier Punkten muss eine Schmerztherapie eingeleitet werden, mit steigender Punktzahl steigt die Dringlichkeit.',
+      tag: 'fortgeschrittene Demenz',
+      text: 'Fremdbeobachtungs-Skala (deutsche Fassung der PAINAD) — bewertet Atmung, negative Lautäußerungen, Gesichtsausdruck, Körpersprache und Reaktion auf Trost. Entwickelt für Menschen mit <strong>fortgeschrittener Demenz</strong>, die sich <strong>nicht mehr verlässlich selbst äußern</strong> können. Für Menschen mit Aphasie ist sie nicht geprüft und dort allenfalls ergänzend. Wichtig: Der <strong>Summenwert sagt nichts über die Schmerzstärke aus</strong> und lässt sich nicht in NRS-Werte übersetzen. Ab etwa 2 Punkten ist Schmerz wahrscheinlich, schon 1 Punkt kann ein Hinweis sein, und auch 0 Punkte schließen Schmerz nicht aus — aussagekräftig ist der Verlauf im Vergleich zu früheren Werten.',
+      source: 'Basler HD, Hüger D, Kunz R, Luckmann J, Lukas A, Nikolaus T, Schuler MS. <em>Beurteilung von Schmerzen bei Demenz (BESD).</em> Schmerz. 2006;20(6):519–526. — Wiedergabe im Probieren-Modus zu didaktischen Zwecken; für die Pflegedokumentation den Originalbogen verwenden. Items hier sinngemäß wiedergegeben; Originalbogen kostenlos bei der Deutschen Schmerzgesellschaft.' },
+    { abbr: 'KUSS', short: 'Säuglinge / Kleinkinder', name: 'Kindliche Unbehagens- und Schmerzskala (KUSS)',
+      tag: 'Säuglinge, Kleinkinder',
+      text: 'Beobachtungsskala für <strong>reife Neugeborene, Säuglinge und Kleinkinder bis zum 4. Lebensjahr</strong>, v. a. bei postoperativen Schmerzen. Sie erfasst <strong>Unbehagen</strong> — das kann auch andere Ursachen haben als Schmerz (z. B. Hunger). Bewertet Weinen, Mimik, Rumpfhaltung, Beinhaltung und motorische Unruhe. Beobachtungsdauer <strong>15 Sekunden</strong>. <strong>Für jede Variable nur eine Aussage zulässig.</strong> <strong>Cut-off: ab 4 Punkten</strong> ist eine analgetische Therapie notwendig, mit steigender Punktzahl steigt die Dringlichkeit.',
       source: 'Büttner W, Finke W. <em>Analysis of behavioural and physiological parameters for the assessment of postoperative analgesic demand in newborns, infants and young children.</em> Paediatr Anaesth. 2000;10(3):303–318. Empfohlen in der S3-Leitlinie der DGAI (AWMF-Reg.-Nr. 001-025). — Wiedergabe im Probieren-Modus zu didaktischen Zwecken; für die Pflegedokumentation den Originalbogen verwenden.' }
   ];
 
   // Allgemeiner Lerninhalt: Cut-off-Prinzip (wird im Lern-Modus oben angezeigt)
-  const SKALEN_INTRO = '<strong>Cut-off-Punkt:</strong> Manche Skalen haben einen festen Schwellenwert — <strong>die Punktzahl, ab der eine Schmerztherapie eingeleitet werden muss</strong>. Bei der KUSS liegt er bei 4 Punkten (klare Therapieschwelle). Bei der FPS-R sind 4 Punkte ein Hinweis auf mittelstarken Schmerz, aber keine harte Therapieschwelle. Der Cut-off ist die pflegerische Handlungsschwelle: darunter beobachten, darüber handeln bzw. Arzt informieren.';
+  const SKALEN_INTRO = '<strong>Cut-off und Interventionsgrenze:</strong> Bei manchen Fremdeinschätzungs-Skalen gibt es einen festen Cut-off — die Punktzahl, ab der du handeln musst. Bei der <strong>KUSS</strong> liegt er bei 4 Punkten: Ab 4 Punkten ist eine analgetische Therapie notwendig. Die <strong>BESD</strong> hat keinen einheitlichen Cut-off: Ab etwa 2 Punkten (in einzelnen Studien erst ab 4) sind Schmerzen wahrscheinlich, und auch 0 Punkte schließen Schmerz nicht aus. Bei Selbsteinschätzungs-Skalen (NRS, VAS, VRS, Gesichterskala) gibt es keinen starren Cut-off: Die <strong>Interventionsgrenze wird individuell mit der Patient*in vereinbart</strong> — getrennt für Ruhe- und Belastungsschmerz. Zur Orientierung nennt die S3-Leitlinie akuter Schmerz NRS > 3 in Ruhe und > 4 bei Bewegung; das ist ein Anlass, den Behandlungsbedarf zu prüfen, kein Behandlungsautomatismus. Ab der vereinbarten Grenze handelst du: angeordnete Bedarfsmedikation geben bzw. Ärztin oder Arzt informieren und die Wirkung danach erneut einschätzen.';
 
   // Skalen-Test-Cases
   const SKALEN_CASES = [
     { text: '<strong>Herr Klaus, 70 J.</strong>, nach Hüft-Endoprothese. Klar orientiert, deutsch sprechend, kann zählen.', expected: ['NRS'], also: ['VAS', 'VRS'], explain: '<strong>NRS</strong> ist Standard für orientierte Erwachsene. VAS und VRS wären auch möglich, NRS am gebräuchlichsten zur Verlaufsdokumentation.' },
-    { text: '<strong>Lara, 4 J.</strong>, nach Mandel-OP. Kann sprechen, ist wach und ansprechbar.', expected: ['FPS'], also: [], explain: '<strong>FPS-R (Smiley)</strong> ist ab 4 Jahren validiert und hier Standard. KUSS wäre noch möglich (Fremdbeobachtung), NRS überfordert ein 4-jähriges Kind kognitiv.' },
+    { text: '<strong>Lara, 4 J.</strong>, nach Mandel-OP. Kann sprechen, ist wach und ansprechbar.', expected: ['FPS'], also: ['KUSS'], explain: 'Die <strong>Gesichterskala</strong> ist ab etwa 4 Jahren validiert und für Lara die erste Wahl — Selbst- vor Fremdeinschätzung. Prüfe, ob sie die Skala wirklich versteht. Wenn nicht, beobachtest du ergänzend mit der <strong>KUSS</strong>. Die NRS überfordert ein 4-jähriges Kind.' },
     { text: '<strong>Frau Müller, 84 J.</strong>, fortgeschrittene Demenz. Kommuniziert kaum noch verbal, antwortet nicht auf Fragen.', expected: ['BESD'], also: [], explain: '<strong>BESD</strong> ist die Fremdbeobachtungs-Skala für Demenz, wenn keine Selbstauskunft möglich ist. NRS oder VRS scheiden aus, weil keine verbale Antwort kommt.' },
-    { text: '<strong>Frau Aslan, 32 J.</strong>, türkische Muttersprache, kein Deutsch. Vollständig orientiert.', expected: ['VAS', 'FPS'], also: [], explain: '<strong>VAS</strong> ist sprachunabhängig (Linie ohne Zahlen). <strong>Smiley</strong> funktioniert auch über Sprachbarrieren. NRS scheitert oft an Sprache und Zahlenverständnis ohne Übersetzung.' },
+    { text: '<strong>Frau Aslan, 32 J.</strong>, türkische Muttersprache, kein Deutsch. Vollständig orientiert.', expected: ['FPS', 'NRS'], also: ['VAS'], explain: '<strong>Gesichterskala</strong> oder <strong>NRS</strong> — mit Dolmetschen, übersetzter Skala oder Piktogramm. Gesichter und Zahlen sind meist bekannt, aber die Frage muss verständlich ankommen: nach <strong>Schmerz</strong> fragen, nicht nach Stimmung. Die <strong>VAS</strong> ist möglich, wenn die Endpunkte übersetzt oder gezeigt werden, ist aber fehleranfälliger.' },
     { text: '<strong>6 Wochen alter Säugling</strong>, postoperativ nach Leistenhernien-OP.', expected: ['KUSS'], also: [], explain: '<strong>KUSS</strong> ist die Standard-Beobachtungsskala für Säuglinge und Kleinkinder bis 4 Jahre.' },
-    { text: '<strong>Herr Schmidt, 60 J.</strong>, nach Hirninfarkt mit globaler Aphasie. Kann nicht mehr sprechen, versteht aber teilweise.', expected: ['BESD'], also: [], explain: '<strong>BESD</strong> — bei schwerer Aphasie funktioniert weder verbale noch numerische Selbstauskunft. Beobachtung von Mimik und Körpersprache ist die Methode der Wahl.' },
+    { text: '<strong>Herr Schmidt, 60 J.</strong>, nach Hirninfarkt mit globaler Aphasie. Kann nicht mehr sprechen, versteht aber teilweise.', expected: ['FPS', 'VAS'], also: ['BESD'], explain: '<strong>Selbsteinschätzung geht vor Fremdeinschätzung.</strong> Herr Schmidt versteht teilweise — zeig ihm die <strong>Gesichterskala</strong> oder den Schmerzschieber (<strong>VAS</strong>) und lass ihn zeigen. Prüfe mit Ja/Nein-Fragen, ob er die Skala verstanden hat, und beobachte ergänzend Mimik und Körpersprache. Die <strong>BESD</strong> ist für Demenz validiert und bei Aphasie allenfalls ergänzend.' },
     { text: '<strong>Tim, 11 J.</strong>, nach Blinddarm-OP. Klar, kann zählen, will gerne mitmachen.', expected: ['NRS', 'FPS'], also: [], explain: 'In diesem Alter funktioniert beides: <strong>NRS</strong> wenn das Kind sicher mit Zahlen ist, <strong>Smiley</strong> als visuelle Alternative. Frage das Kind selbst, was es lieber benutzt.' },
     { text: '<strong>Herr Bauer, 86 J.</strong>, schwere Demenz im Pflegeheim, postoperativ nach Schenkelhalsfraktur. Reagiert nur noch auf Berührung und einfache Reize.', expected: ['BESD'], also: [], explain: '<strong>BESD</strong> ist genau für diese Konstellation entwickelt: schwere Demenz, keine verbale Selbstauskunft mehr möglich, Beobachtung von Atmung, Mimik, Körpersprache und Reaktion auf Trost. <em>Hinweis:</em> Auf Intensivstationen mit beatmeten Patient:innen kommen stattdessen Spezialskalen wie <strong>BPS</strong> oder <strong>CPOT</strong> zum Einsatz — die sind für diese Population validiert.' },
     { text: '<strong>Frau Becker, 50 J.</strong>, chronische Rückenschmerzen, kognitiv und sprachlich unauffällig.', expected: ['NRS'], also: ['VAS', 'VRS'], explain: '<strong>NRS</strong> bei chronischen Schmerzen ideal für die Verlaufsdokumentation — vergleichbare Werte über Wochen und Monate.' },
     { text: '<strong>Mia, 3 J.</strong>, nach Bauch-OP. Kann sprechen, ist aber gestresst.', expected: ['KUSS'], also: ['FPS'], explain: '<strong>KUSS</strong> ist hier die sichere Wahl: validiert für Kinder bis 4 J., Fremdbeobachtung umgeht das Stress-Problem. <strong>FPS-R</strong> ist eigentlich erst ab 4 Jahren validiert (Hicks 2001), wird in der Praxis aber gelegentlich auch ab 3 versucht — als Ergänzung möglich.' },
-    { text: '<strong>Frau Wagner, 92 J.</strong>, moderate Demenz. Antwortet noch in einzelnen Wörtern, versteht einfache Fragen.', expected: ['VRS', 'FPS'], also: [], explain: 'Bei moderater Demenz funktioniert oft noch eine <strong>verbale Skala (VRS)</strong> mit „leicht/mittel/stark" oder <strong>Smiley</strong> als visuelle Hilfe. NRS ist meist zu abstrakt.' },
+    { text: '<strong>Frau Wagner, 92 J.</strong>, moderate Demenz. Antwortet noch in einzelnen Wörtern, versteht einfache Fragen.', expected: ['VRS', 'FPS'], also: [], explain: 'Bei moderater Demenz funktioniert oft noch eine <strong>verbale Skala (VRS)</strong> mit „leicht/mäßig/stark" oder <strong>Smiley</strong> als visuelle Hilfe. NRS ist meist zu abstrakt.' },
     { text: '<strong>Herr Lange, 75 J.</strong>, schwerst sehbehindert, hört aber gut. Kognitiv unauffällig.', expected: ['NRS', 'VRS'], also: [], explain: 'Visuelle Skalen (VAS, Smiley) scheiden aus. <strong>NRS verbal</strong> („auf einer Skala 0 bis 10…") oder <strong>VRS</strong> mit Wortabstufungen funktionieren akustisch.' }
   ];
 
@@ -750,7 +654,7 @@ if ('serviceWorker' in navigator) {
   // OPQRST-Test: Patientenaussagen → richtiger Buchstabe
   const OPQRST_CASES = [
     { text: '„<em>Seit gestern Abend habe ich diese Bauchschmerzen.</em>"', expected: 'O', explain: '<strong>O — Onset.</strong> Die Aussage beschreibt, wann der Schmerz angefangen hat.' },
-    { text: '„<em>Es fühlt sich krampfartig an, in Wellen.</em>"', expected: 'Q', explain: '<strong>Q — Quality.</strong> „Krampfartig" beschreibt den Schmerzcharakter (Qualität).' },
+    { text: '„<em>Es fühlt sich krampfartig an, wie ein Ziehen.</em>"', expected: 'Q', explain: '<strong>Q — Quality.</strong> „Krampfartig" beschreibt den Schmerzcharakter (Qualität).' },
     { text: '„<em>Auf der Skala etwa eine 7 von 10.</em>"', expected: 'S', explain: '<strong>S — Severity.</strong> Eine Zahl auf der NRS gibt die Schmerzstärke an.' },
     { text: '„<em>Hauptsächlich um den Bauchnabel herum.</em>"', expected: 'R', explain: '<strong>R — Region.</strong> Die Aussage gibt die Lokalisation des Schmerzes an.' },
     { text: '„<em>Wärme hilft, aber kalte Speisen verschlimmern es.</em>"', expected: 'P', explain: '<strong>P — Provocation/Palliation.</strong> Faktoren, die den Schmerz beeinflussen (lindern oder verstärken).' },
@@ -765,31 +669,34 @@ if ('serviceWorker' in navigator) {
 
   // Modul 3: WHO-STUFENSCHEMA
   const WHO_INFO = [
+    { abbr: 'G', name: 'Grundregeln', learnOnly: true,
+      tag: 'by mouth · by the clock · by the ladder',
+      text: '<strong>By mouth:</strong> möglichst oral bzw. nichtinvasiv (z. B. transdermal). <strong>By the clock:</strong> Dauermedikation nach festem Zeitschema, damit der Wirkspiegel nicht abfällt — dazu eine <strong>schnell wirksame Bedarfsmedikation</strong> für Schmerzspitzen. <strong>By the ladder:</strong> nach Schmerzstärke vorgehen und jede Stufe erst ausdosieren. <strong>Stufe 2 und 3 nicht kombinieren</strong> — das bringt keine bessere Wirkung, nur mehr Nebenwirkungen. Bei Opioiden die <strong>Obstipationsprophylaxe ab Therapiebeginn</strong> einplanen. Das Schema wurde ursprünglich für Tumorschmerz entwickelt. Die WHO führt das Stufenschema seit 2019 nur noch als Orientierung im Anhang, und die S3-Leitlinie Palliativmedizin lässt bei mittelstarken Tumorschmerzen alternativ niedrig dosierte starke Opioide zu.' },
     { abbr: '1', name: 'Stufe 1 — Nicht-Opioid-Analgetika',
       tag: 'leichter bis mittlerer Schmerz',
       text: '<strong>Paracetamol, Ibuprofen, Diclofenac, Metamizol, ASS</strong> — bei leichten bis mittleren Schmerzen. Vorteil: gut verträglich, keine Abhängigkeit. Nachteil: Maximaldosis begrenzt, NSAR können Magen, Niere, Herz belasten.' },
     { abbr: '2', name: 'Stufe 2 — Schwache Opioide + Nicht-Opioid',
       tag: 'mittlerer bis starker Schmerz',
-      text: '<strong>Tramadol, Tilidin/Naloxon</strong> kombiniert mit einem Stufe-1-Wirkstoff. Bei mittelstarken Schmerzen oder wenn Stufe 1 nicht ausreicht. Das Nicht-Opioid wird beibehalten — die Wirkungen ergänzen sich.' },
-    { abbr: '3', name: 'Stufe 3 — Starke Opioide + Nicht-Opioid',
+      text: '<strong>Tramadol, Tilidin/Naloxon</strong> — meist kombiniert mit einem Nicht-Opioid der Stufe 1. Bei mittelstarken Schmerzen oder wenn Stufe 1 trotz ausreichender Dosis nicht reicht. Die Wirkungen ergänzen sich.' },
+    { abbr: '3', name: 'Stufe 3 — Starke Opioide, ggf. + Nicht-Opioid',
       tag: 'starker bis stärkster Schmerz',
-      text: '<strong>Morphin, Oxycodon, Hydromorphon, Fentanyl, Buprenorphin</strong> kombiniert mit einem Stufe-1-Wirkstoff. Bei starken bis stärksten Schmerzen oder Tumorschmerz. BTM-pflichtig, Atemdepression beachten.' },
+      text: '<strong>Morphin, Oxycodon, Hydromorphon, Fentanyl, Buprenorphin</strong> — ggf. kombiniert mit einem Nicht-Opioid. Bei starken bis stärksten Schmerzen, z. B. Tumorschmerz. Wichtig: <strong>Kein schwaches Opioid (Stufe 2) mit einem starken (Stufe 3) kombinieren</strong> — das bringt keine bessere Wirkung, nur mehr Nebenwirkungen. BtM-pflichtig. Achte auf Atemdepression und Sedierung und beginne die Obstipationsprophylaxe gleich zu Therapiebeginn.' },
     { abbr: 'A', name: 'Adjuvanzien (alle Stufen)',
       tag: 'spezielle Schmerzformen',
-      text: '<strong>Antikonvulsiva</strong> (Pregabalin, Gabapentin) bei neuropathischem Schmerz. <strong>Antidepressiva</strong> (Amitriptylin, Duloxetin) bei chronischem Schmerz. <strong>Kortikosteroide</strong> (Dexamethason) bei tumorbedingten Schmerzen. Werden zusätzlich zu jeder Stufe eingesetzt.' }
+      text: '<strong>Antikonvulsiva</strong> (Pregabalin, Gabapentin) und <strong>Antidepressiva</strong> (Amitriptylin, Duloxetin) bei neuropathischem Schmerz. <strong>Kortikosteroide</strong> (Dexamethason) bei Schwellung oder Ödem, z. B. bei Tumorschmerz. <strong>Bisphosphonate</strong> bei Knochenschmerz durch Metastasen oder Osteoporose. Sie können auf jeder Stufe zusätzlich gegeben werden. Davon zu unterscheiden sind Begleitmedikamente gegen Nebenwirkungen, z. B. Laxanzien und Antiemetika.' }
   ];
 
   const WHO_CASES = [
     { text: '<strong>Junge Frau</strong> mit gelegentlichen, leichten Spannungskopfschmerzen.', expected: '1', explain: '<strong>Stufe 1</strong> — leichte Schmerzen sind die Domäne von Nicht-Opioiden (Paracetamol, Ibuprofen).' },
     { text: '<strong>Tumorpatient</strong> mit anhaltenden, mittelstarken Schmerzen trotz dauerhafter Paracetamol-Gabe.', expected: '2', explain: '<strong>Stufe 2</strong> — wenn Stufe 1 ausgeschöpft ist und der Schmerz weiter besteht, wird auf schwache Opioide (Tramadol) eskaliert. Das Paracetamol wird beibehalten.' },
-    { text: '<strong>Tumorpatient</strong> mit Knochenmetastasen, starke Schmerzen trotz Tramadol-Höchstdosis.', expected: '3', explain: '<strong>Stufe 3</strong> — starkes Opioid (Morphin, Fentanyl) ist hier indiziert. Das Nicht-Opioid bleibt zur Basis-Analgesie.' },
+    { text: '<strong>Tumorpatient</strong> mit Knochenmetastasen, starke Schmerzen trotz Tramadol-Höchstdosis.', expected: '3', explain: '<strong>Stufe 3</strong> — starkes Opioid (Morphin, Fentanyl) ist hier indiziert. Das Tramadol wird dabei abgesetzt, weil Stufe 2 und 3 nicht kombiniert werden. Das Nicht-Opioid bleibt zur Basis-Analgesie, und bei Knochenschmerz kann ein Adjuvans dazukommen (z. B. ein Bisphosphonat).' },
     { text: 'Patient mit <strong>brennenden, kribbelnden Schmerzen</strong> nach Gürtelrose, mittelstarke Intensität.', expected: 'A', explain: '<strong>Adjuvans!</strong> Brennend-kribbelnde Schmerzen sind neuropathisch — hier wirkt ein <strong>Antikonvulsivum</strong> (Pregabalin/Gabapentin) gezielter als ein klassisches Analgetikum. Kombinierbar mit Stufe 1.' },
-    { text: '<strong>Postoperativ</strong> nach großer Bauch-OP, akut sehr starke Schmerzen.', expected: '3', explain: '<strong>Stufe 3</strong> — bei akut starken Schmerzen ist der Direkteinstieg auf starke Opioide (z. B. PCA-Pumpe mit Piritramid oder Morphin) gerechtfertigt. Stufenweise hochtitrieren wäre hier nicht sinnvoll.' },
+    { text: '<strong>Postoperativ</strong> nach großer Bauch-OP, akut sehr starke Schmerzen.', expected: '3', explain: '<strong>Stufe 3</strong> — bei akut sehr starken Schmerzen startest du nicht bei Stufe 1, sondern direkt mit einem starken Opioid, das nach Wirkung titriert wird (z. B. PCA-Pumpe mit Piritramid oder Morphin). Nach großen Bauch-OPs kommt oft ein Regionalverfahren dazu (z. B. Periduralkatheter). Mit abnehmendem Schmerz wird die Therapie stufenweise reduziert.' },
     { text: '<strong>Akuter Migräneanfall</strong> mit starken Kopfschmerzen, Photophobie, Übelkeit.', expected: '1', explain: '<strong>Stufe 1</strong> — Migräne wird primär mit Nicht-Opioiden (ASS, Ibuprofen) oder Migräne-spezifisch mit Triptanen behandelt. Opioide sind bei Migräne nicht indiziert (Risiko Medikamentenkopfschmerz).' },
-    { text: 'Patientin nach <strong>Knie-OP</strong>, leichte bis mittelstarke Schmerzen, hat schon Ibuprofen erhalten.', expected: '2', explain: '<strong>Stufe 2</strong> — wenn Stufe 1 nicht ausreicht, ergänzt ein schwaches Opioid (Tramadol). Die Stufen werden bei Bedarf eskaliert, nicht ersetzt.' },
+    { text: 'Patientin nach <strong>Knie-OP</strong>, trotz regelmäßiger Ibuprofen-Gabe in voller Dosis weiterhin mittelstarke Schmerzen (NRS 5 bei Bewegung).', expected: '2', explain: '<strong>Stufe 2</strong> — Stufe 1 ist ausgeschöpft, also kommt ein schwaches Opioid (z. B. Tramadol) hinzu. Das Nicht-Opioid bleibt meist dabei. Reicht auch das nicht, wird das schwache gegen ein starkes Opioid getauscht — nicht beide kombinieren.' },
     { text: '<strong>Älterer Mann</strong> mit chronischen, mittelstarken Rückenschmerzen, Nieren­insuffizienz.', expected: '1', explain: '<strong>Stufe 1</strong> — aber Vorsicht bei NSAR wegen Niereninsuffizienz. Hier wäre Paracetamol oder Metamizol die bessere Wahl. Bei Nichtansprechen Stufe 2.' },
     { text: 'Patientin mit <strong>diabetischer Polyneuropathie</strong>, brennende Fußschmerzen, deutlich beeinträchtigend.', expected: 'A', explain: '<strong>Adjuvans</strong> erforderlich — neuropathischer Schmerz spricht oft schlecht auf klassische Analgetika an. Erstwahl: Pregabalin oder Duloxetin (Antidepressivum).' },
-    { text: '<strong>Hospizpatient</strong> mit Tumorschmerzen, akute Knochenschmerz-Krise mit starken Schmerzen.', expected: '3', explain: '<strong>Stufe 3</strong> — in der Palliativversorgung wird bei stärkeren Tumorschmerzen direkt mit starkem Opioid begonnen, oft kombiniert mit Adjuvans (Bisphosphonate, Kortikoide).' }
+    { text: '<strong>Hospizpatient</strong> mit Tumorschmerzen, akute Knochenschmerz-Krise mit starken Schmerzen.', expected: '3', explain: '<strong>Stufe 3</strong> — bei starken Tumorschmerzen beginnt man in der Palliativversorgung meist direkt mit einem starken Opioid. In der akuten Krise braucht er schnell wirksame Hilfe: eine <strong>schnell wirksame Bedarfsmedikation</strong> (schnell freisetzendes Opioid nach Anordnung), und die Dauertherapie wird angepasst. Adjuvanzien (z. B. Kortikoid, Bisphosphonat) ergänzen die Behandlung, wirken aber nicht sofort.' }
   ];
 
   // ===== State =====
@@ -800,64 +707,51 @@ if ('serviceWorker' in navigator) {
   let quizSubmitted = false;
   let quizScore = 0;
   let quizCases = null;
+  let quizResults = []; // je Frage 'ok' | 'warn' | 'err' (nur Anzeige, ändert die Punkte nicht)
+
+  // Erster Eindruck: Cut-off-Hinweis nur, bis der erste Test abgeschlossen ist
+  function lsGet(k) { try { return localStorage.getItem(k); } catch(e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch(e) {} }
+  let introHidden = !!lsGet('sz-seen'); // Schließen per ✕ gilt nur bis zum Neuladen
 
   // ===== Module-Tabs =====
   document.querySelectorAll('#mod-tabs .mod-tab').forEach(b => {
     b.addEventListener('click', () => {
       activeMod = b.dataset.m;
-      document.querySelectorAll('#mod-tabs .mod-tab').forEach(t => t.classList.toggle('active', t === b));
+      document.querySelectorAll('#mod-tabs .mod-tab').forEach(t => {
+        t.classList.toggle('active', t === b);
+        t.setAttribute('aria-selected', t === b ? 'true' : 'false');
+      });
       updateModeToggleVisibility();
       resetQuizState();
       render();
     });
   });
 
-  // Helfer: Label im Trigger nachziehen
-  function syncModeLabel() {
-    const active = document.querySelector('#mode-menu button.active');
-    if (active) $('mode-label').textContent = active.textContent;
+  function setMode(mode) {
+    activeMode = mode;
+    document.querySelectorAll('#mode-menu button').forEach(t => {
+      t.classList.toggle('active', t.dataset.mode === mode);
+      t.setAttribute('aria-pressed', t.dataset.mode === mode ? 'true' : 'false');
+    });
   }
 
-  // Probieren-Eintrag nur bei Skalen-Modul; sonst auf Lernen zurückfallen
+  // Probieren gibt es nur im Skalen-Modul: sonst ausgegraut mit Hinweis "nur bei Skalen"
   function updateModeToggleVisibility() {
     document.querySelectorAll('#mode-menu button[data-only]').forEach(btn => {
-      const showFor = btn.dataset.only;
-      const visible = activeMod === showFor;
-      btn.style.display = visible ? '' : 'none';
-      if (!visible && activeMode === btn.dataset.mode) {
-        activeMode = 'learn';
-        document.querySelectorAll('#mode-menu button').forEach(t =>
-          t.classList.toggle('active', t.dataset.mode === 'learn'));
-        syncModeLabel();
-      }
+      const available = activeMod === btn.dataset.only;
+      btn.disabled = !available;
+      btn.title = available ? '' : 'Probieren gibt es nur bei Skalen';
+      if (!available && activeMode === btn.dataset.mode) setMode('learn');
     });
   }
   updateModeToggleVisibility();
-  syncModeLabel();
 
-  // ===== Mode-Dropdown =====
-  const modeDropdown = $('mode-dropdown');
-  const modeTrigger  = $('mode-trigger');
-
-  modeTrigger.addEventListener('click', (e) => {
-    e.stopPropagation();
-    const open = modeDropdown.classList.toggle('open');
-    modeTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-  document.addEventListener('click', (e) => {
-    if (!modeDropdown.contains(e.target)) {
-      modeDropdown.classList.remove('open');
-      modeTrigger.setAttribute('aria-expanded', 'false');
-    }
-  });
-
+  // ===== Modus-Umschalter =====
   document.querySelectorAll('#mode-menu button').forEach(b => {
     b.addEventListener('click', () => {
-      activeMode = b.dataset.mode;
-      document.querySelectorAll('#mode-menu button').forEach(t => t.classList.toggle('active', t === b));
-      syncModeLabel();
-      modeDropdown.classList.remove('open');
-      modeTrigger.setAttribute('aria-expanded', 'false');
+      if (b.disabled) return;
+      setMode(b.dataset.mode);
       resetQuizState();
       render();
     });
@@ -869,6 +763,7 @@ if ('serviceWorker' in navigator) {
     quizSubmitted = false;
     quizScore = 0;
     quizCases = null;
+    quizResults = [];
   }
 
   function render() {
@@ -884,8 +779,8 @@ if ('serviceWorker' in navigator) {
     else if (activeMod === 'anamnese') items = OPQRST_INFO;
     else items = WHO_INFO;
 
-    const intro = (activeMod === 'skalen')
-      ? `<div class="item-card-note" style="margin:0 0 10px;">${SKALEN_INTRO}</div>`
+    const intro = (activeMod === 'skalen' && !introHidden)
+      ? `<div class="hint-card" id="hint-card">${SKALEN_INTRO}<button class="hint-close" id="hint-close" type="button" aria-label="Hinweis schließen">${ICON.x}</button></div>`
       : '';
 
     $('content').innerHTML = `
@@ -904,6 +799,22 @@ if ('serviceWorker' in navigator) {
         `).join('')}
       </div>
     `;
+    const close = $('hint-close');
+    if (close) close.addEventListener('click', () => {
+      introHidden = true;
+      // nur für diese Sitzung ausblenden (kein localStorage)
+      const card = $('hint-card');
+      if (card) card.remove();
+    });
+  }
+
+  // Ergebnisfarbe im Probieren-Modus: leicht = ok, mittel = warn, stark = err
+  function sevNRS(n) { return n <= 3 ? 'ok' : n <= 6 ? 'warn' : 'err'; }
+  function showMini(out, level, html) {
+    out.classList.remove('ok', 'warn', 'err');
+    out.classList.add(level);
+    out.innerHTML = html;
+    out.hidden = false;
   }
 
   // ===== PROBIEREN-MODUS (nur Skalen) =====
@@ -926,18 +837,18 @@ if ('serviceWorker' in navigator) {
     mountVAS();
     mountVRS();
     mountFPS();
-    mountScore('BESD', BESD_ITEMS, besdInterp);
-    mountScore('KUSS', KUSS_ITEMS, kussInterp);
+    mountScore('BESD', BESD_ITEMS, besdInterp, s => s === 0 ? 'ok' : s === 1 ? 'warn' : 'err');
+    mountScore('KUSS', KUSS_ITEMS, kussInterp, s => s < 4 ? 'ok' : s <= 6 ? 'warn' : 'err');
   }
 
   function tryHint(abbr) {
     const hints = {
-      'NRS':  'Du fragst die Patient*in: <strong>„Auf einer Skala von 0 bis 10 — wo liegen Sie?"</strong> Tippe selbst eine Zahl an.',
+      'NRS':  'Du fragst die Patient*in: <strong>„Auf einer Skala von 0 bis 10 — wo liegen Sie?"</strong> Frag getrennt nach Ruhe und Bewegung. Tippe selbst eine Zahl an.',
       'VAS':  'Vorderseite ohne Zahlen für die Patient*in, Rückseite mit Skala für die Pflegekraft. <strong>Schiebe den Punkt</strong> und sieh, was die Pflegekraft hinten abliest.',
-      'VRS':  'Du fragst: <strong>„Wie stark — kein, leicht, mittel, stark, unerträglich?"</strong> Wähle ein Wort.',
-      'FPS':  'Sechs Gesichter von lächelnd bis weinend. Frage nach <strong>Schmerz</strong>, nicht nach Stimmung. Tippe ein Gesicht.',
-      'BESD': 'Beobachtung 2 Min. in Ruhe oder bei Pflege. Bewerte jedes der 5 Items mit 0/1/2.',
-      'KUSS': 'Beobachte das Kind 15 Sek. — bewerte 5 Items mit 0/1/2. <strong>Ab 4 Punkten</strong> ist analgetische Therapie indiziert.'
+      'VRS':  'Du fragst: <strong>„Wie stark sind Ihre Schmerzen — keine, leichte, mäßige, starke oder sehr starke?"</strong> Wähle ein Wort.',
+      'FPS':  'Sechs Gesichter von entspannt bis stark schmerzverzerrt. Frage nach <strong>Schmerz</strong>, nicht nach Stimmung. Tippe ein Gesicht.',
+      'BESD': 'Beobachtung 2 Min. in Ruhe oder bei Pflege. Bewerte jedes der 5 Items mit 0/1/2. Die Summe zeigt, ob Schmerz wahrscheinlich ist — nicht, wie stark er ist.',
+      'KUSS': 'Beobachte das Kind 15 Sek. — bewerte 5 Items mit 0/1/2. <strong>Ab 4 Punkten</strong> ist eine analgetische Therapie notwendig.'
     };
     return hints[abbr] || '';
   }
@@ -948,10 +859,10 @@ if ('serviceWorker' in navigator) {
     return colors[n];
   }
   function nrsInterp(n) {
-    if (n === 0) return 'Kein Schmerz — keine Intervention nötig.';
-    if (n <= 3) return 'Leichter Schmerz — Beobachtung, ggf. nicht-medikamentöse Maßnahmen.';
-    if (n <= 6) return 'Mäßiger Schmerz — Schmerztherapie indiziert, Arzt informieren.';
-    return 'Starker Schmerz — sofortige Reaktion, ärztliche Anordnung einholen.';
+    if (n === 0) return 'Kein Schmerz.';
+    if (n <= 3) return 'Leichter Schmerz — frag nach, ob er für die Person akzeptabel ist. Liegt er unter der vereinbarten Interventionsgrenze: weiter beobachten, nicht-medikamentöse Maßnahmen anbieten.';
+    if (n <= 6) return 'Mittelstarker Schmerz — oft ist die individuell vereinbarte Interventionsgrenze erreicht (Orientierung: > 3 in Ruhe, > 4 bei Bewegung). Prüfe den Behandlungsbedarf, gib die angeordnete Bedarfsmedikation bzw. informiere die Ärztin oder den Arzt und schätze danach erneut ein.';
+    return 'Starker Schmerz — handle zügig: Bedarfsmedikation nach Anordnung, Ärztin oder Arzt informieren, Ursache klären (z. B. Komplikation), Wirkung engmaschig kontrollieren.';
   }
   function mountNRS() {
     const z = document.querySelector('[data-zone="NRS"]'); if (!z) return;
@@ -963,9 +874,9 @@ if ('serviceWorker' in navigator) {
       <p class="try-prompt">Probieren</p>
       <div class="nrs-row">${buttons}</div>
       <div class="nrs-labels"><span>0 = kein</span><span>10 = stärkster</span></div>
-      <button class="try-reveal" data-reveal hidden type="button">Auswertung anzeigen</button>
+      <button class="try-reveal" data-reveal hidden type="button">${ICON.chart}Auswertung anzeigen</button>
       <div class="result-mini" data-out hidden></div>
-      <button class="try-reset" data-reset hidden type="button">Zurücksetzen</button>
+      <button class="try-reset" data-reset hidden type="button">${ICON.redo}Zurücksetzen</button>
     `;
     let pendingValue = null;
     const reveal = z.querySelector('[data-reveal]');
@@ -982,8 +893,7 @@ if ('serviceWorker' in navigator) {
     });
     reveal.addEventListener('click', () => {
       if (pendingValue === null) return;
-      out.innerHTML = `<span class="rm-num">NRS ${pendingValue} / 10</span><span class="rm-text">${nrsInterp(pendingValue)}</span>`;
-      out.hidden = false;
+      showMini(out, sevNRS(pendingValue), `<span class="rm-num">NRS ${pendingValue} / 10</span><span class="rm-text">${nrsInterp(pendingValue)}</span>`);
       reveal.hidden = true;
       reset.hidden = false;
     });
@@ -1003,9 +913,9 @@ if ('serviceWorker' in navigator) {
       <p class="try-prompt">Probieren</p>
       <div class="vas-line"><div class="vas-thumb"></div></div>
       <div class="vas-labels"><span>kein Schmerz</span><span>stärkster</span></div>
-      <button class="try-reveal" data-reveal hidden type="button">Auswertung anzeigen</button>
+      <button class="try-reveal" data-reveal hidden type="button">${ICON.chart}Auswertung anzeigen</button>
       <div class="result-mini" data-out hidden style="margin-top:10px;"></div>
-      <button class="try-reset" data-reset hidden type="button">Zurücksetzen</button>
+      <button class="try-reset" data-reset hidden type="button">${ICON.redo}Zurücksetzen</button>
     `;
     const line   = z.querySelector('.vas-line');
     const thumb  = z.querySelector('.vas-thumb');
@@ -1042,8 +952,7 @@ if ('serviceWorker' in navigator) {
       if (pendingPct === null) return;
       const cm = (pendingPct * 10).toFixed(1).replace('.', ',');
       const eq = Math.round(pendingPct * 10);
-      out.innerHTML = `<span class="rm-num">${cm} cm ≈ NRS ${eq}</span><span class="rm-text">${nrsInterp(eq)}</span>`;
-      out.hidden = false;
+      showMini(out, sevNRS(eq), `<span class="rm-num">${cm} cm ≈ NRS ${eq}</span><span class="rm-text">${nrsInterp(eq)}</span>`);
       reveal.hidden = true;
       reset.hidden = false;
     });
@@ -1062,22 +971,22 @@ if ('serviceWorker' in navigator) {
     const items = [
       ['kein Schmerz', 0],
       ['leicht',       2],
-      ['mittel',       5],
+      ['mäßig',        5],
       ['stark',        8],
-      ['unerträglich',10]
+      ['sehr stark',  10]
     ];
     z.innerHTML = `
       <p class="try-prompt">Probieren</p>
       <div class="vrs-stack">
-        ${items.map(([w, v]) => `
-          <button class="vrs-btn" data-v="${v}" data-w="${w}" type="button">
+        ${items.map(([w, v], i) => `
+          <button class="vrs-btn" data-v="${v}" data-w="${w}" data-i="${i}" type="button">
             <span>${w}</span>
           </button>
         `).join('')}
       </div>
-      <button class="try-reveal" data-reveal hidden type="button">Auswertung anzeigen</button>
+      <button class="try-reveal" data-reveal hidden type="button">${ICON.chart}Auswertung anzeigen</button>
       <div class="result-mini" data-out hidden></div>
-      <button class="try-reset" data-reset hidden type="button">Zurücksetzen</button>
+      <button class="try-reset" data-reset hidden type="button">${ICON.redo}Zurücksetzen</button>
     `;
     let pending = null;
     const reveal = z.querySelector('[data-reveal]');
@@ -1087,7 +996,7 @@ if ('serviceWorker' in navigator) {
       btn.addEventListener('click', () => {
         z.querySelectorAll('.vrs-btn').forEach(x => x.classList.remove('selected'));
         btn.classList.add('selected');
-        pending = { v: +btn.dataset.v, w: btn.dataset.w };
+        pending = { v: +btn.dataset.v, w: btn.dataset.w, i: +btn.dataset.i };
         reveal.hidden = false;
         out.hidden = true;
         reset.hidden = true;
@@ -1095,8 +1004,7 @@ if ('serviceWorker' in navigator) {
     });
     reveal.addEventListener('click', () => {
       if (!pending) return;
-      out.innerHTML = `<span class="rm-num">„${pending.w}"</span><span class="rm-text">${nrsInterp(pending.v)}</span>`;
-      out.hidden = false;
+      showMini(out, sevNRS(pending.v), `<span class="rm-num">„${pending.w}" · Stufe ${pending.i} von 4</span><span class="rm-text">${nrsInterp(pending.v)} <em>Ungefähre Orientierung: etwa NRS ${pending.v}. Die VRS ist grob gestuft; eine feste Umrechnung gibt es nicht.</em></span>`);
       reveal.hidden = true;
       reset.hidden = false;
     });
@@ -1112,12 +1020,12 @@ if ('serviceWorker' in navigator) {
   // ---------- Smiley / FPS ----------
   function smileySVG(idx) {
     const faces = [
-      { brow: 'M 20 32 Q 26 28 32 32  M 40 32 Q 46 28 52 32', mouth: 'M 22 50 Q 36 60 50 50', tear: '' },
-      { brow: 'M 20 32 Q 26 30 32 32  M 40 32 Q 46 30 52 32', mouth: 'M 22 52 Q 36 56 50 52', tear: '' },
-      { brow: 'M 20 32 L 32 32  M 40 32 L 52 32',             mouth: 'M 22 52 L 50 52', tear: '' },
+      { brow: 'M 20 32 Q 26 29 32 32  M 40 32 Q 46 29 52 32', mouth: 'M 24 52 Q 36 55 48 52', tear: '' },
+      { brow: 'M 20 32 L 32 32  M 40 32 L 52 32',             mouth: 'M 23 52 L 49 52', tear: '' },
+      { brow: 'M 20 31 L 31 33  M 41 33 L 52 31',             mouth: 'M 24 55 Q 36 51 48 55', tear: '' },
       { brow: 'M 20 30 L 30 34  M 42 34 L 52 30',             mouth: 'M 24 56 Q 36 50 48 56', tear: '' },
       { brow: 'M 20 28 L 32 34  M 40 34 L 52 28',             mouth: 'M 22 56 Q 36 46 50 56', tear: '' },
-      { brow: 'M 18 28 L 32 36  M 40 36 L 54 28',             mouth: 'M 22 58 Q 36 44 50 58', tear: 'M 24 40 Q 22 46 26 48 Q 28 46 26 40 Z' }
+      { brow: 'M 18 28 L 32 36  M 40 36 L 54 28',             mouth: 'M 22 58 Q 36 44 50 58', tear: '' }
     ];
     const yellows = ['#ffe17a','#ffe17a','#fed873','#fcc365','#f3a655','#e88a48'];
     const f = faces[idx];
@@ -1133,11 +1041,11 @@ if ('serviceWorker' in navigator) {
     const vals = [0, 2, 4, 6, 8, 10];
     const interps = [
       'Kein Schmerz — Kind wirkt entspannt.',
-      'Sehr leicht — eventuell unangenehm, gut tolerierbar.',
-      'Leicht bis mäßig — Beobachtung, Ablenkung versuchen.',
-      'Mäßig — analgetische Therapie sollte angeboten werden.',
-      'Stark — sofortige analgetische Therapie indiziert.',
-      'Schlimmster vorstellbarer Schmerz — sofort handeln.'
+      'Leichter Schmerz — nachfragen, ob er gut auszuhalten ist; Ablenkung und Nähe der Eltern anbieten.',
+      'Hinweis auf mittelstarken Schmerz — nachfragen, Maßnahme erwägen.',
+      'Mittelstarker bis starker Schmerz — analgetische Therapie nach Anordnung, Wirkung kontrollieren.',
+      'Starker Schmerz — Bedarfsmedikation nach Anordnung, Ärztin oder Arzt informieren, Wirkung engmaschig kontrollieren.',
+      'Stärkster vorstellbarer Schmerz — sofort handeln: Bedarfsmedikation nach Anordnung, Ärztin oder Arzt informieren, Ursache klären.'
     ];
     let row = '';
     for (let i = 0; i < 6; i++) {
@@ -1147,9 +1055,9 @@ if ('serviceWorker' in navigator) {
       <p class="try-prompt">Probieren</p>
       <div class="smiley-row">${row}</div>
       <div class="nrs-labels"><span>kein</span><span>schlimmster</span></div>
-      <button class="try-reveal" data-reveal hidden type="button">Auswertung anzeigen</button>
+      <button class="try-reveal" data-reveal hidden type="button">${ICON.chart}Auswertung anzeigen</button>
       <div class="result-mini" data-out hidden style="margin-top:10px;"></div>
-      <button class="try-reset" data-reset hidden type="button">Zurücksetzen</button>
+      <button class="try-reset" data-reset hidden type="button">${ICON.redo}Zurücksetzen</button>
     `;
     let pending = null;
     const reveal = z.querySelector('[data-reveal]');
@@ -1167,8 +1075,7 @@ if ('serviceWorker' in navigator) {
     });
     reveal.addEventListener('click', () => {
       if (pending === null) return;
-      out.innerHTML = `<span class="rm-num">Gesicht ${pending + 1} (≈ NRS ${vals[pending]})</span><span class="rm-text">${interps[pending]}</span>`;
-      out.hidden = false;
+      showMini(out, ['ok','ok','warn','err','err','err'][pending], `<span class="rm-num">Gesicht ${pending + 1} (≈ NRS ${vals[pending]})</span><span class="rm-text">${interps[pending]}</span>`);
       reveal.hidden = true;
       reset.hidden = false;
     });
@@ -1218,18 +1125,18 @@ if ('serviceWorker' in navigator) {
   ];
   function besdInterp(s, count, total) {
     if (count < total) return `Noch ${total - count} von ${total} Items unbewertet.`;
-    if (s <= 1) return 'Vermutlich kein Schmerz.';
-    if (s <= 3) return 'Hinweis auf leichten Schmerz — Ursache abklären, Komfortmaßnahmen.';
-    if (s <= 6) return 'Mittlerer Schmerz — Schmerztherapie indiziert (Arzt informieren).';
-    return 'Starker Schmerz — sofortige Reaktion, ärztliche Anordnung einholen.';
+    if (s === 0) return 'Keine erkennbaren Schmerzzeichen — schließt Schmerz nicht aus.';
+    if (s === 1) return 'Einzelnes Schmerzzeichen — als Referenz festhalten, Verlauf beobachten.';
+    return 'Schmerz wahrscheinlich — Ursache klären, Maßnahme einleiten, nach 30–60 Minuten erneut einschätzen.';
   }
   function kussInterp(s, count, total) {
     if (count < total) return `Noch ${total - count} von ${total} Items unbewertet.`;
-    if (s < 4) return 'Keine analgetische Therapie indiziert — weiterhin beobachten.';
-    if (s <= 6) return 'Schmerzhinweis — analgetische Therapie indiziert (≥ 4 Punkte = Therapieschwelle).';
-    return 'Starker Schmerz — dringende analgetische Therapie indiziert.';
+    const hinweis = ' Die KUSS misst Unbehagen — das kann auch andere Ursachen haben (z. B. Hunger, nasse Windel).';
+    if (s < 4) return 'Unter der Therapieschwelle (ab 4 Punkten) — laut Score kein Analgetikabedarf. Beobachte in festen Abständen erneut.' + hinweis;
+    if (s <= 6) return 'Therapieschwelle erreicht (≥ 4 Punkte) — eine analgetische Therapie ist notwendig.' + hinweis;
+    return 'Hoher Wert — dringend analgetisch behandeln und die Wirkung engmaschig kontrollieren.' + hinweis;
   }
-  function mountScore(abbr, items, interpFn) {
+  function mountScore(abbr, items, interpFn, levelFn) {
     const z = document.querySelector(`[data-zone="${abbr}"]`); if (!z) return;
     const itemsHTML = items.map((it, i) => `
       <div class="score-item" data-i="${i}">
@@ -1247,9 +1154,9 @@ if ('serviceWorker' in navigator) {
     z.innerHTML = `
       <p class="try-prompt">Probieren — Bewertungsbogen</p>
       ${itemsHTML}
-      <button class="try-reveal" data-reveal hidden type="button">Auswertung anzeigen</button>
+      <button class="try-reveal" data-reveal hidden type="button">${ICON.chart}Auswertung anzeigen</button>
       <div class="result-mini" data-out hidden style="margin-top:14px;"></div>
-      <button class="try-reset" data-reset type="button">Bewertung zurücksetzen</button>
+      <button class="try-reset" data-reset type="button">${ICON.redo}Bewertung zurücksetzen</button>
     `;
     const reveal = z.querySelector('[data-reveal]');
     const out    = z.querySelector('[data-out]');
@@ -1266,9 +1173,9 @@ if ('serviceWorker' in navigator) {
       const { count, total } = getScore();
       reveal.hidden = !(count === total && count > 0);
       reveal.disabled = !(count === total);
-      reveal.textContent = (count < total)
+      reveal.innerHTML = (count < total)
         ? `Noch ${total - count} von ${total} Items bewerten`
-        : 'Auswertung anzeigen';
+        : `${ICON.chart}Auswertung anzeigen`;
       // Solange noch nicht alle bewertet sind, ggf. den Button als Hinweis sichtbar machen
       if (count > 0 && count < total) {
         reveal.hidden = false;
@@ -1286,8 +1193,7 @@ if ('serviceWorker' in navigator) {
     reveal.addEventListener('click', () => {
       const { sum, count, total } = getScore();
       if (count !== total) return;
-      out.innerHTML = `<span class="rm-num">${abbr}-Score: ${sum} / 10</span><span class="rm-text">${interpFn(sum, count, total)}</span>`;
-      out.hidden = false;
+      showMini(out, levelFn(sum), `<span class="rm-num">${abbr}-Summe: ${sum} / 10</span><span class="rm-text">${interpFn(sum, count, total)}</span>`);
       reveal.hidden = true;
     });
     z.querySelector('[data-reset]').addEventListener('click', () => {
@@ -1337,7 +1243,7 @@ if ('serviceWorker' in navigator) {
       `).join('');
     } else {
       optionsClass = 'options three';
-      optionsHTML = WHO_INFO.map(w => `
+      optionsHTML = WHO_INFO.filter(w => !w.learnOnly).map(w => `
         <button class="opt-btn" data-key="${w.abbr}" type="button">
           <span class="opt-abbr">${w.abbr}</span>
           <span class="opt-name">${w.name.split(' — ')[0]}</span>
@@ -1361,13 +1267,15 @@ if ('serviceWorker' in navigator) {
         <p class="quiz-text">${sz.text}</p>
         <p class="quiz-question">${questionText}</p>
         <div class="${optionsClass}" id="quiz-options">${optionsHTML}</div>
-        <button class="submit-btn" id="quiz-submit" disabled>Antwort prüfen</button>
-        <div id="feedback-slot"></div>
+        <div id="feedback-slot" aria-live="polite"></div>
+        <button class="submit-btn" id="quiz-submit" type="button" disabled></button>
       </div>
     `;
+    syncSubmitLabel();
 
     // Event-Listener
     document.querySelectorAll('#quiz-options .opt-btn').forEach(btn => {
+      btn.setAttribute('aria-pressed', 'false');
       btn.addEventListener('click', () => {
         if (quizSubmitted) return;
         const key = btn.dataset.key;
@@ -1385,7 +1293,9 @@ if ('serviceWorker' in navigator) {
           btn.classList.add('active');
           quizSelected = [key];
         }
-        $('quiz-submit').disabled = quizSelected.length === 0;
+        document.querySelectorAll('#quiz-options .opt-btn').forEach(b =>
+          b.setAttribute('aria-pressed', b.classList.contains('active') ? 'true' : 'false'));
+        syncSubmitLabel();
       });
     });
 
@@ -1400,6 +1310,17 @@ if ('serviceWorker' in navigator) {
         submitAnswer(sz, multi);
       }
     });
+  }
+
+  // Der Button sagt, was als Nächstes passiert – und warum er noch nicht geht
+  function syncSubmitLabel() {
+    const btn = $('quiz-submit'); if (!btn) return;
+    if (quizSubmitted) return;
+    const none = quizSelected.length === 0;
+    btn.disabled = none;
+    btn.innerHTML = none
+      ? (activeMod === 'skalen' ? 'Erst eine Skala wählen' : 'Erst eine Antwort wählen')
+      : `${ICON.check}Antwort prüfen`;
   }
 
   function submitAnswer(sz, multi) {
@@ -1418,17 +1339,41 @@ if ('serviceWorker' in navigator) {
 
     if (correct) quizScore++;
 
+    // Anzeige: Richtig / Teilweise richtig / Nicht passend (Punkte bleiben wie oben)
+    const expected = multi ? sz.expected : [sz.expected];
+    const also = (multi && sz.also) ? sz.also : [];
+    const allowed = new Set([...expected, ...also]);
+    let level;
+    if (correct) level = 'ok';
+    else if (multi && quizSelected.some(k => allowed.has(k))) level = 'warn';
+    else level = 'err';
+    quizResults.push(level);
+
+    const titles = {
+      ok: 'Richtig',
+      warn: 'Teilweise richtig',
+      err: activeMod === 'skalen' ? 'Nicht die passende Skala'
+         : activeMod === 'anamnese' ? 'Nicht der passende Buchstabe'
+         : 'Nicht die passende Behandlung'
+    };
+
+    $('quiz-options').classList.add('checked');
     document.querySelectorAll('#quiz-options .opt-btn').forEach(btn => {
       const key = btn.dataset.key;
+      const picked = quizSelected.includes(key);
       btn.classList.remove('active');
-      if (multi) {
-        if (sz.expected.includes(key)) btn.classList.add('correct');
-        else if (sz.also && sz.also.includes(key)) btn.classList.add('also-correct');
-        else if (quizSelected.includes(key)) btn.classList.add('wrong');
-      } else {
-        if (key === sz.expected) btn.classList.add('correct');
-        else if (key === quizSelected[0]) btn.classList.add('wrong');
-      }
+      btn.removeAttribute('aria-pressed');
+      let cls, mark = '', label = '';
+      if (picked && allowed.has(key))      { cls = 'is-ok';   mark = ICON.check;     label = 'richtig gewählt'; }
+      else if (picked)                     { cls = 'is-bad';  mark = ICON.x;         label = 'falsch gewählt'; }
+      else if (expected.includes(key))     { cls = 'is-miss'; mark = ICON.checkThin; label = 'richtig, nicht gewählt'; }
+      else if (also.includes(key))         { cls = 'is-alt';  label = 'auch möglich'; }
+      else                                 { cls = 'is-dim'; }
+      btn.classList.add(cls);
+      btn.insertAdjacentHTML('beforeend',
+        (cls === 'is-alt' ? '<span class="opt-alt">auch möglich</span>' : '') +
+        (mark ? `<span class="opt-mark">${mark}</span>` : '') +
+        (label ? `<span class="sr-only">, ${label}</span>` : ''));
     });
 
     let alsoNote = '';
@@ -1436,13 +1381,20 @@ if ('serviceWorker' in navigator) {
       alsoNote = ` <em>Akzeptable Alternativen: ${sz.also.join(', ')}.</em>`;
     }
 
-    $('feedback-slot').innerHTML = `<div class="quiz-feedback">${sz.explain}${alsoNote}</div>`;
+    const headIcon = level === 'ok' ? ICON.check : level === 'warn' ? ICON.half : ICON.x;
+    $('feedback-slot').innerHTML = `
+      <div class="res ${level}">
+        <div class="res-head">${headIcon}<span class="res-title">${titles[level]}</span></div>
+        <div class="res-body">${sz.explain}${alsoNote}</div>
+      </div>`;
 
     const cases = activeMod === 'skalen' ? SKALEN_CASES : activeMod === 'anamnese' ? OPQRST_CASES : WHO_CASES;
     const btn = $('quiz-submit');
-    btn.textContent = (quizCurrent < cases.length - 1) ? 'Nächste Frage →' : 'Auswertung anzeigen →';
+    btn.innerHTML = (quizCurrent < cases.length - 1)
+      ? `Nächste Frage${ICON.arrow}`
+      : `${ICON.chart}Zur Auswertung`;
     btn.disabled = false;
-    $('quiz-options').querySelectorAll('.opt-btn').forEach(b => b.style.cursor = 'default');
+    try { btn.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch(e) {}
   }
 
   function renderEnd(maxQuestions) {
@@ -1453,15 +1405,35 @@ if ('serviceWorker' in navigator) {
     else if (pct >= 60) rating = 'Gut — wiederhole im Lern-Modus';
     else rating = 'Übung lohnt sich — schau die Lerninhalte nochmal durch';
 
+    // erster Test abgeschlossen: Einstiegshinweis künftig ausblenden
+    lsSet('sz-seen', '1');
+    introHidden = true;
+
+    const modName = activeMod === 'skalen' ? 'Skalen' : activeMod === 'anamnese' ? 'Anamnese' : 'Therapie';
+    const n = { ok: 0, warn: 0, err: 0 };
+    quizResults.forEach(r => n[r]++);
+    const dotsLabel = `${n.ok} richtig, ${n.warn} teilweise richtig, ${n.err} nicht passend`;
+
     $('content').innerHTML = `
       <div class="end-card">
-        <div class="end-score">${quizScore} / ${maxQuestions}</div>
+        <div class="end-kicker">Auswertung · ${modName}</div>
+        <div class="end-score">${quizScore}<small> / ${maxQuestions}</small></div>
         <div class="end-score-label">Punkte (${pct} %)</div>
+        <div class="end-dots" role="img" aria-label="${dotsLabel}">${quizResults.map(r => `<i class="${r}"></i>`).join('')}</div>
         <div class="end-rating">${rating}</div>
-        <button class="end-restart" id="end-restart">Test neu starten</button>
+        <div class="end-actions">
+          <button class="submit-btn" id="end-restart" type="button">${ICON.redo}Noch einmal</button>
+          <button class="submit-btn secondary" id="end-learn" type="button">${ICON.book}Zu den Infokarten</button>
+        </div>
       </div>
     `;
     $('end-restart').addEventListener('click', () => {
+      resetQuizState();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    $('end-learn').addEventListener('click', () => {
+      setMode('learn');
       resetQuizState();
       render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
