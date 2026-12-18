@@ -499,6 +499,17 @@ button small, [role="tab"] small { font-size: 12px; opacity: 1; }
 .hint-close { width: 44px; height: 44px; opacity: 1; }
 .footer a { display: inline-block; padding: 15px 8px; }
 :focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+
+/* Hinweis-Kasten, wie in den Rechnern */
+.note-card { background: var(--teal-light); border-radius: 14px; padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start; text-align: left; }
+.note-icon { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--teal); color: white; display: grid; place-items: center; font-weight: 800; font-style: italic; font-family: "Iowan Old Style", "Palatino", "Palatino Linotype", Georgia, serif; font-size: 15px; }
+.note-body { font-size: 13px; line-height: 1.55; color: var(--body); }
+.note-body strong { color: var(--ink); font-weight: 600; }
+
+/* Hinweis als Karte mit Überschrift (Hausstandard) */
+.note-card { display: block; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; text-align: left; }
+.note-title { margin: 0 0 4px; font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.35; }
+.note-body { font-size: 13px; line-height: 1.55; color: var(--body); margin: 0; }
 </style>
 <script type="application/ld+json">
 {
@@ -582,10 +593,12 @@ button small, [role="tab"] small { font-size: 12px; opacity: 1; }
 
   <div id="content"></div>
 
+  <div class="note-card">
+    <p class="note-title">Zum Lernen, nicht für die Station</p>
+    <p class="note-body">Skalen, Anamnese und Therapie sind vereinfacht dargestellt. Im Dienst gelten der Standard der Klinik und die ärztliche Anordnung. BESD und KUSS sind hier zur Veranschaulichung wiedergegeben, die Quellen stehen im Lern-Modus bei jeder Skala. Für die Dokumentation am Bett bitte den Originalbogen der Klinik verwenden.</p>
+  </div>
+
   <div class="footer">
-    <p class="footer-note">
-      <strong>Lehr-Tool, kein klinischer Ersatz.</strong> Die Skalen-, Anamnese- und Therapie-Inhalte sind didaktisch vereinfacht – im Klinikalltag gelten der Hausstandard, die ärztliche Anordnung und individuelle Patientenfaktoren. Die Bewertungsbögen BESD und KUSS werden hier zur Veranschaulichung wiedergegeben (Quellen pro Skala im Lern-Modus); <strong>für die offizielle Pflegedokumentation am Patientenbett bitte den Originalbogen der Klinik verwenden</strong>.
-    </p>
     <a href="https://florianloyns.com/">Weitere Werkzeuge</a>
     &nbsp;·&nbsp;
     <a href="https://florianloyns.com/Impressum/">Impressum</a>
