@@ -486,6 +486,19 @@ button { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ===== Nachgemessen: Lesbarkeit und Tippflächen ===== */
+:root { --muted: #566565; }
+@media (prefers-color-scheme: dark) { html:not(.light) { --muted: #93a3a2; } }
+html.dark { --muted: #93a3a2; }
+.item-card-tag, .item-card-source, .item-card-source em, .footer, .footer a, .footer-note, .footer-note strong, .scale-ends span, .nrs-ends span { font-size: 12px; }
+button small, [role="tab"] small { font-size: 12px; opacity: 1; }
+[role="tab"] { color: var(--body); }
+.nrs-labels span, .mode-seg button small { font-size: 12px; opacity: 1; }
+.nrs-btn:last-child { color: #fff; }
+.hint-close { width: 44px; height: 44px; opacity: 1; }
+.footer a { display: inline-block; padding: 15px 8px; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
 </style>
 <script type="application/ld+json">
 {
@@ -571,7 +584,7 @@ button { font: inherit; color: inherit; }
 
   <div class="footer">
     <p class="footer-note">
-      <strong>Lehr-Tool, kein klinischer Ersatz.</strong> Die Skalen-, Anamnese- und Therapie-Inhalte sind didaktisch vereinfacht — im Klinikalltag gelten der Hausstandard, die ärztliche Anordnung und individuelle Patientenfaktoren. Die Bewertungsbögen BESD und KUSS werden hier zur Veranschaulichung wiedergegeben (Quellen pro Skala im Lern-Modus); <strong>für die offizielle Pflegedokumentation am Patientenbett bitte den Originalbogen der Klinik verwenden</strong>.
+      <strong>Lehr-Tool, kein klinischer Ersatz.</strong> Die Skalen-, Anamnese- und Therapie-Inhalte sind didaktisch vereinfacht – im Klinikalltag gelten der Hausstandard, die ärztliche Anordnung und individuelle Patientenfaktoren. Die Bewertungsbögen BESD und KUSS werden hier zur Veranschaulichung wiedergegeben (Quellen pro Skala im Lern-Modus); <strong>für die offizielle Pflegedokumentation am Patientenbett bitte den Originalbogen der Klinik verwenden</strong>.
     </p>
     <a href="https://florianloyns.com/">Weitere Werkzeuge</a>
     &nbsp;·&nbsp;
@@ -638,41 +651,41 @@ if ('serviceWorker' in navigator) {
       text: 'Skala von <strong>0 (kein Schmerz)</strong> bis <strong>10 (stärkster vorstellbarer Schmerz)</strong>. Patient*in nennt eine Zahl. Standard für orientierte Erwachsene mit Zahlenverständnis. Schnell, gut für Verlaufsdokumentation. Frag getrennt nach dem Schmerz <strong>in Ruhe</strong> und <strong>bei Bewegung</strong> (z. B. Husten, Aufstehen). Ab welchem Wert gehandelt wird, vereinbarst du <strong>individuell</strong> mit der Patient*in (Interventionsgrenze, siehe oben).' },
     { abbr: 'VAS', short: 'Visuelle Analogskala', name: 'Visuelle Analogskala',
       tag: 'spracharm, Erwachsene',
-      text: 'Eine 10 cm lange Linie von „kein Schmerz" bis „stärkster vorstellbarer Schmerz". Patient*in stellt einen Schieber ein, du liest auf der Rückseite den Wert ab. Sie kommt mit wenig Sprache aus, wenn die beiden Endpunkte übersetzt oder gezeigt werden. Sie setzt aber <strong>gutes Sehen und Feinmotorik</strong> voraus, und manche Menschen (v. a. ältere) kommen damit schlechter zurecht als mit NRS oder VRS — die Fehlerquote ist höher.',
+      text: 'Eine 10 cm lange Linie von „kein Schmerz" bis „stärkster vorstellbarer Schmerz". Patient*in stellt einen Schieber ein, du liest auf der Rückseite den Wert ab. Sie kommt mit wenig Sprache aus, wenn die beiden Endpunkte übersetzt oder gezeigt werden. Sie setzt aber <strong>gutes Sehen und Feinmotorik</strong> voraus, und manche Menschen (v. a. ältere) kommen damit schlechter zurecht als mit NRS oder VRS – die Fehlerquote ist höher.',
       source: 'Huskisson EC. <em>Measurement of pain.</em> Lancet. 1974;2(7889):1127–1131.' },
     { abbr: 'VRS', short: 'Verbale Skala', name: 'Verbale Rating-Skala',
       tag: 'kognitiv leicht eingeschränkt',
       text: 'Wortbasierte Stufen: <strong>kein / leicht / mäßig / stark / sehr stark</strong>. Patient*in wählt das passende Wort. Geeignet für ältere Menschen oder leichte kognitive Einschränkungen.',
-      note: '<strong>Achtung, nicht verwechseln:</strong> Bei der VRS wählt die Person ein <strong>Wort</strong>, bei der NRS nennt sie eine <strong>Zahl</strong> von 0 bis 10. Manche Lehrbücher hinterlegen den Wörtern zur Dokumentation Ziffern (z. B. 0–4) — das ist in Ordnung. Wird die VRS aber als „Skala von 0 bis 10" abgefragt, ist es in Wirklichkeit eine NRS.' },
+      note: '<strong>Achtung, nicht verwechseln:</strong> Bei der VRS wählt die Person ein <strong>Wort</strong>, bei der NRS nennt sie eine <strong>Zahl</strong> von 0 bis 10. Manche Lehrbücher hinterlegen den Wörtern zur Dokumentation Ziffern (z. B. 0–4) – das ist in Ordnung. Wird die VRS aber als „Skala von 0 bis 10" abgefragt, ist es in Wirklichkeit eine NRS.' },
     { abbr: 'FPS', short: 'Smiley / Faces', name: 'Gesichterskala (angelehnt an FPS-R)',
       tag: 'Kinder ab 4, Demenz',
-      text: 'Sechs Gesichter von entspannt (kein Schmerz) bis stark schmerzverzerrt, mit den Werten 0/2/4/6/8/10. Die FPS-R zeigt bewusst keine Tränen. Kind zeigt auf das Gesicht, das den Schmerz beschreibt. Validiert ab <strong>ca. 4 Jahren</strong> (Hicks 2001). Werte ab 4 gelten als Hinweis auf <strong>mittelstarken Schmerz</strong> — eine harte Therapieschwelle wie bei der KUSS gibt es hier nicht; maßgeblich ist die individuell vereinbarte Interventionsgrenze. Wichtig: nicht „glücklich/traurig" fragen, sondern nach <strong>Schmerz</strong>. Die Gesichter hier sind eine eigene Darstellung; die Original-Zeichnungen der FPS-R (IASP) sind urheberrechtlich geschützt und für den klinischen Einsatz kostenlos bei der IASP erhältlich.',
+      text: 'Sechs Gesichter von entspannt (kein Schmerz) bis stark schmerzverzerrt, mit den Werten 0/2/4/6/8/10. Die FPS-R zeigt bewusst keine Tränen. Kind zeigt auf das Gesicht, das den Schmerz beschreibt. Validiert ab <strong>ca. 4 Jahren</strong> (Hicks 2001). Werte ab 4 gelten als Hinweis auf <strong>mittelstarken Schmerz</strong> – eine harte Therapieschwelle wie bei der KUSS gibt es hier nicht; maßgeblich ist die individuell vereinbarte Interventionsgrenze. Wichtig: nicht „glücklich/traurig" fragen, sondern nach <strong>Schmerz</strong>. Die Gesichter hier sind eine eigene Darstellung; die Original-Zeichnungen der FPS-R (IASP) sind urheberrechtlich geschützt und für den klinischen Einsatz kostenlos bei der IASP erhältlich.',
       source: 'Hicks CL et al. <em>The Faces Pain Scale–Revised: toward a common metric in pediatric pain measurement.</em> Pain. 2001;93(2):173–183.' },
     { abbr: 'BESD', short: 'Schmerz b. Demenz', name: 'Beurteilung Schmerzen bei Demenz',
       tag: 'fortgeschrittene Demenz',
-      text: 'Fremdbeobachtungs-Skala (deutsche Fassung der PAINAD) — bewertet Atmung, negative Lautäußerungen, Gesichtsausdruck, Körpersprache und Reaktion auf Trost. Entwickelt für Menschen mit <strong>fortgeschrittener Demenz</strong>, die sich <strong>nicht mehr verlässlich selbst äußern</strong> können. Für Menschen mit Aphasie ist sie nicht geprüft und dort allenfalls ergänzend. Wichtig: Der <strong>Summenwert sagt nichts über die Schmerzstärke aus</strong> und lässt sich nicht in NRS-Werte übersetzen. Ab etwa 2 Punkten ist Schmerz wahrscheinlich, schon 1 Punkt kann ein Hinweis sein, und auch 0 Punkte schließen Schmerz nicht aus — aussagekräftig ist der Verlauf im Vergleich zu früheren Werten.',
-      source: 'Basler HD, Hüger D, Kunz R, Luckmann J, Lukas A, Nikolaus T, Schuler MS. <em>Beurteilung von Schmerzen bei Demenz (BESD).</em> Schmerz. 2006;20(6):519–526. — Wiedergabe im Probieren-Modus zu didaktischen Zwecken; für die Pflegedokumentation den Originalbogen verwenden. Items hier sinngemäß wiedergegeben; Originalbogen kostenlos bei der Deutschen Schmerzgesellschaft.' },
+      text: 'Fremdbeobachtungs-Skala (deutsche Fassung der PAINAD) – bewertet Atmung, negative Lautäußerungen, Gesichtsausdruck, Körpersprache und Reaktion auf Trost. Entwickelt für Menschen mit <strong>fortgeschrittener Demenz</strong>, die sich <strong>nicht mehr verlässlich selbst äußern</strong> können. Für Menschen mit Aphasie ist sie nicht geprüft und dort allenfalls ergänzend. Wichtig: Der <strong>Summenwert sagt nichts über die Schmerzstärke aus</strong> und lässt sich nicht in NRS-Werte übersetzen. Ab etwa 2 Punkten ist Schmerz wahrscheinlich, schon 1 Punkt kann ein Hinweis sein, und auch 0 Punkte schließen Schmerz nicht aus – aussagekräftig ist der Verlauf im Vergleich zu früheren Werten.',
+      source: 'Basler HD, Hüger D, Kunz R, Luckmann J, Lukas A, Nikolaus T, Schuler MS. <em>Beurteilung von Schmerzen bei Demenz (BESD).</em> Schmerz. 2006;20(6):519–526. – Wiedergabe im Probieren-Modus zu didaktischen Zwecken; für die Pflegedokumentation den Originalbogen verwenden. Items hier sinngemäß wiedergegeben; Originalbogen kostenlos bei der Deutschen Schmerzgesellschaft.' },
     { abbr: 'KUSS', short: 'Säuglinge / Kleinkinder', name: 'Kindliche Unbehagens- und Schmerzskala (KUSS)',
       tag: 'Säuglinge, Kleinkinder',
-      text: 'Beobachtungsskala für <strong>reife Neugeborene, Säuglinge und Kleinkinder bis zum 4. Lebensjahr</strong>, v. a. bei postoperativen Schmerzen. Sie erfasst <strong>Unbehagen</strong> — das kann auch andere Ursachen haben als Schmerz (z. B. Hunger). Bewertet Weinen, Mimik, Rumpfhaltung, Beinhaltung und motorische Unruhe. Beobachtungsdauer <strong>15 Sekunden</strong>. <strong>Für jede Variable nur eine Aussage zulässig.</strong> <strong>Cut-off: ab 4 Punkten</strong> ist eine analgetische Therapie notwendig, mit steigender Punktzahl steigt die Dringlichkeit.',
-      source: 'Büttner W, Finke W. <em>Analysis of behavioural and physiological parameters for the assessment of postoperative analgesic demand in newborns, infants and young children.</em> Paediatr Anaesth. 2000;10(3):303–318. Empfohlen in der S3-Leitlinie der DGAI (AWMF-Reg.-Nr. 001-025). — Wiedergabe im Probieren-Modus zu didaktischen Zwecken; für die Pflegedokumentation den Originalbogen verwenden.' }
+      text: 'Beobachtungsskala für <strong>reife Neugeborene, Säuglinge und Kleinkinder bis zum 4. Lebensjahr</strong>, v. a. bei postoperativen Schmerzen. Sie erfasst <strong>Unbehagen</strong> – das kann auch andere Ursachen haben als Schmerz (z. B. Hunger). Bewertet Weinen, Mimik, Rumpfhaltung, Beinhaltung und motorische Unruhe. Beobachtungsdauer <strong>15 Sekunden</strong>. <strong>Für jede Variable nur eine Aussage zulässig.</strong> <strong>Cut-off: ab 4 Punkten</strong> ist eine analgetische Therapie notwendig, mit steigender Punktzahl steigt die Dringlichkeit.',
+      source: 'Büttner W, Finke W. <em>Analysis of behavioural and physiological parameters for the assessment of postoperative analgesic demand in newborns, infants and young children.</em> Paediatr Anaesth. 2000;10(3):303–318. Empfohlen in der S3-Leitlinie der DGAI (AWMF-Reg.-Nr. 001-025). – Wiedergabe im Probieren-Modus zu didaktischen Zwecken; für die Pflegedokumentation den Originalbogen verwenden.' }
   ];
 
   // Allgemeiner Lerninhalt: Cut-off-Prinzip (wird im Lern-Modus oben angezeigt)
-  const SKALEN_INTRO = '<strong>Cut-off und Interventionsgrenze:</strong> Bei manchen Fremdeinschätzungs-Skalen gibt es einen festen Cut-off — die Punktzahl, ab der du handeln musst. Bei der <strong>KUSS</strong> liegt er bei 4 Punkten: Ab 4 Punkten ist eine analgetische Therapie notwendig. Die <strong>BESD</strong> hat keinen einheitlichen Cut-off: Ab etwa 2 Punkten (in einzelnen Studien erst ab 4) sind Schmerzen wahrscheinlich, und auch 0 Punkte schließen Schmerz nicht aus. Bei Selbsteinschätzungs-Skalen (NRS, VAS, VRS, Gesichterskala) gibt es keinen starren Cut-off: Die <strong>Interventionsgrenze wird individuell mit der Patient*in vereinbart</strong> — getrennt für Ruhe- und Belastungsschmerz. Zur Orientierung nennt die S3-Leitlinie akuter Schmerz NRS > 3 in Ruhe und > 4 bei Bewegung; das ist ein Anlass, den Behandlungsbedarf zu prüfen, kein Behandlungsautomatismus. Ab der vereinbarten Grenze handelst du: angeordnete Bedarfsmedikation geben bzw. Ärztin oder Arzt informieren und die Wirkung danach erneut einschätzen.';
+  const SKALEN_INTRO = '<strong>Cut-off und Interventionsgrenze:</strong> Bei manchen Fremdeinschätzungs-Skalen gibt es einen festen Cut-off – die Punktzahl, ab der du handeln musst. Bei der <strong>KUSS</strong> liegt er bei 4 Punkten: Ab 4 Punkten ist eine analgetische Therapie notwendig. Die <strong>BESD</strong> hat keinen einheitlichen Cut-off: Ab etwa 2 Punkten (in einzelnen Studien erst ab 4) sind Schmerzen wahrscheinlich, und auch 0 Punkte schließen Schmerz nicht aus. Bei Selbsteinschätzungs-Skalen (NRS, VAS, VRS, Gesichterskala) gibt es keinen starren Cut-off: Die <strong>Interventionsgrenze wird individuell mit der Patient*in vereinbart</strong> – getrennt für Ruhe- und Belastungsschmerz. Zur Orientierung nennt die S3-Leitlinie akuter Schmerz NRS > 3 in Ruhe und > 4 bei Bewegung; das ist ein Anlass, den Behandlungsbedarf zu prüfen, kein Behandlungsautomatismus. Ab der vereinbarten Grenze handelst du: angeordnete Bedarfsmedikation geben bzw. Ärztin oder Arzt informieren und die Wirkung danach erneut einschätzen.';
 
   // Skalen-Test-Cases
   const SKALEN_CASES = [
     { text: '<strong>Herr Klaus, 70 J.</strong>, nach Hüft-Endoprothese. Klar orientiert, deutsch sprechend, kann zählen.', expected: ['NRS'], also: ['VAS', 'VRS'], explain: '<strong>NRS</strong> ist Standard für orientierte Erwachsene. VAS und VRS wären auch möglich, NRS am gebräuchlichsten zur Verlaufsdokumentation.' },
-    { text: '<strong>Lara, 4 J.</strong>, nach Mandel-OP. Kann sprechen, ist wach und ansprechbar.', expected: ['FPS'], also: ['KUSS'], explain: 'Die <strong>Gesichterskala</strong> ist ab etwa 4 Jahren validiert und für Lara die erste Wahl — Selbst- vor Fremdeinschätzung. Prüfe, ob sie die Skala wirklich versteht. Wenn nicht, beobachtest du ergänzend mit der <strong>KUSS</strong>. Die NRS überfordert ein 4-jähriges Kind.' },
+    { text: '<strong>Lara, 4 J.</strong>, nach Mandel-OP. Kann sprechen, ist wach und ansprechbar.', expected: ['FPS'], also: ['KUSS'], explain: 'Die <strong>Gesichterskala</strong> ist ab etwa 4 Jahren validiert und für Lara die erste Wahl – Selbst- vor Fremdeinschätzung. Prüfe, ob sie die Skala wirklich versteht. Wenn nicht, beobachtest du ergänzend mit der <strong>KUSS</strong>. Die NRS überfordert ein 4-jähriges Kind.' },
     { text: '<strong>Frau Müller, 84 J.</strong>, fortgeschrittene Demenz. Kommuniziert kaum noch verbal, antwortet nicht auf Fragen.', expected: ['BESD'], also: [], explain: '<strong>BESD</strong> ist die Fremdbeobachtungs-Skala für Demenz, wenn keine Selbstauskunft möglich ist. NRS oder VRS scheiden aus, weil keine verbale Antwort kommt.' },
-    { text: '<strong>Frau Aslan, 32 J.</strong>, türkische Muttersprache, kein Deutsch. Vollständig orientiert.', expected: ['FPS', 'NRS'], also: ['VAS'], explain: '<strong>Gesichterskala</strong> oder <strong>NRS</strong> — mit Dolmetschen, übersetzter Skala oder Piktogramm. Gesichter und Zahlen sind meist bekannt, aber die Frage muss verständlich ankommen: nach <strong>Schmerz</strong> fragen, nicht nach Stimmung. Die <strong>VAS</strong> ist möglich, wenn die Endpunkte übersetzt oder gezeigt werden, ist aber fehleranfälliger.' },
+    { text: '<strong>Frau Aslan, 32 J.</strong>, türkische Muttersprache, kein Deutsch. Vollständig orientiert.', expected: ['FPS', 'NRS'], also: ['VAS'], explain: '<strong>Gesichterskala</strong> oder <strong>NRS</strong> – mit Dolmetschen, übersetzter Skala oder Piktogramm. Gesichter und Zahlen sind meist bekannt, aber die Frage muss verständlich ankommen: nach <strong>Schmerz</strong> fragen, nicht nach Stimmung. Die <strong>VAS</strong> ist möglich, wenn die Endpunkte übersetzt oder gezeigt werden, ist aber fehleranfälliger.' },
     { text: '<strong>6 Wochen alter Säugling</strong>, postoperativ nach Leistenhernien-OP.', expected: ['KUSS'], also: [], explain: '<strong>KUSS</strong> ist die Standard-Beobachtungsskala für Säuglinge und Kleinkinder bis 4 Jahre.' },
-    { text: '<strong>Herr Schmidt, 60 J.</strong>, nach Hirninfarkt mit globaler Aphasie. Kann nicht mehr sprechen, versteht aber teilweise.', expected: ['FPS', 'VAS'], also: ['BESD'], explain: '<strong>Selbsteinschätzung geht vor Fremdeinschätzung.</strong> Herr Schmidt versteht teilweise — zeig ihm die <strong>Gesichterskala</strong> oder den Schmerzschieber (<strong>VAS</strong>) und lass ihn zeigen. Prüfe mit Ja/Nein-Fragen, ob er die Skala verstanden hat, und beobachte ergänzend Mimik und Körpersprache. Die <strong>BESD</strong> ist für Demenz validiert und bei Aphasie allenfalls ergänzend.' },
+    { text: '<strong>Herr Schmidt, 60 J.</strong>, nach Hirninfarkt mit globaler Aphasie. Kann nicht mehr sprechen, versteht aber teilweise.', expected: ['FPS', 'VAS'], also: ['BESD'], explain: '<strong>Selbsteinschätzung geht vor Fremdeinschätzung.</strong> Herr Schmidt versteht teilweise – zeig ihm die <strong>Gesichterskala</strong> oder den Schmerzschieber (<strong>VAS</strong>) und lass ihn zeigen. Prüfe mit Ja/Nein-Fragen, ob er die Skala verstanden hat, und beobachte ergänzend Mimik und Körpersprache. Die <strong>BESD</strong> ist für Demenz validiert und bei Aphasie allenfalls ergänzend.' },
     { text: '<strong>Tim, 11 J.</strong>, nach Blinddarm-OP. Klar, kann zählen, will gerne mitmachen.', expected: ['NRS', 'FPS'], also: [], explain: 'In diesem Alter funktioniert beides: <strong>NRS</strong> wenn das Kind sicher mit Zahlen ist, <strong>Smiley</strong> als visuelle Alternative. Frage das Kind selbst, was es lieber benutzt.' },
-    { text: '<strong>Herr Bauer, 86 J.</strong>, schwere Demenz im Pflegeheim, postoperativ nach Schenkelhalsfraktur. Reagiert nur noch auf Berührung und einfache Reize.', expected: ['BESD'], also: [], explain: '<strong>BESD</strong> ist genau für diese Konstellation entwickelt: schwere Demenz, keine verbale Selbstauskunft mehr möglich, Beobachtung von Atmung, Mimik, Körpersprache und Reaktion auf Trost. <em>Hinweis:</em> Auf Intensivstationen mit beatmeten Patient:innen kommen stattdessen Spezialskalen wie <strong>BPS</strong> oder <strong>CPOT</strong> zum Einsatz — die sind für diese Population validiert.' },
-    { text: '<strong>Frau Becker, 50 J.</strong>, chronische Rückenschmerzen, kognitiv und sprachlich unauffällig.', expected: ['NRS'], also: ['VAS', 'VRS'], explain: '<strong>NRS</strong> bei chronischen Schmerzen ideal für die Verlaufsdokumentation — vergleichbare Werte über Wochen und Monate.' },
-    { text: '<strong>Mia, 3 J.</strong>, nach Bauch-OP. Kann sprechen, ist aber gestresst.', expected: ['KUSS'], also: ['FPS'], explain: '<strong>KUSS</strong> ist hier die sichere Wahl: validiert für Kinder bis 4 J., Fremdbeobachtung umgeht das Stress-Problem. <strong>FPS-R</strong> ist eigentlich erst ab 4 Jahren validiert (Hicks 2001), wird in der Praxis aber gelegentlich auch ab 3 versucht — als Ergänzung möglich.' },
+    { text: '<strong>Herr Bauer, 86 J.</strong>, schwere Demenz im Pflegeheim, postoperativ nach Schenkelhalsfraktur. Reagiert nur noch auf Berührung und einfache Reize.', expected: ['BESD'], also: [], explain: '<strong>BESD</strong> ist genau für diese Konstellation entwickelt: schwere Demenz, keine verbale Selbstauskunft mehr möglich, Beobachtung von Atmung, Mimik, Körpersprache und Reaktion auf Trost. <em>Hinweis:</em> Auf Intensivstationen mit beatmeten Patient:innen kommen stattdessen Spezialskalen wie <strong>BPS</strong> oder <strong>CPOT</strong> zum Einsatz – die sind für diese Population validiert.' },
+    { text: '<strong>Frau Becker, 50 J.</strong>, chronische Rückenschmerzen, kognitiv und sprachlich unauffällig.', expected: ['NRS'], also: ['VAS', 'VRS'], explain: '<strong>NRS</strong> bei chronischen Schmerzen ideal für die Verlaufsdokumentation – vergleichbare Werte über Wochen und Monate.' },
+    { text: '<strong>Mia, 3 J.</strong>, nach Bauch-OP. Kann sprechen, ist aber gestresst.', expected: ['KUSS'], also: ['FPS'], explain: '<strong>KUSS</strong> ist hier die sichere Wahl: validiert für Kinder bis 4 J., Fremdbeobachtung umgeht das Stress-Problem. <strong>FPS-R</strong> ist eigentlich erst ab 4 Jahren validiert (Hicks 2001), wird in der Praxis aber gelegentlich auch ab 3 versucht – als Ergänzung möglich.' },
     { text: '<strong>Frau Wagner, 92 J.</strong>, moderate Demenz. Antwortet noch in einzelnen Wörtern, versteht einfache Fragen.', expected: ['VRS', 'FPS'], also: [], explain: 'Bei moderater Demenz funktioniert oft noch eine <strong>verbale Skala (VRS)</strong> mit „leicht/mäßig/stark" oder <strong>Smiley</strong> als visuelle Hilfe. NRS ist meist zu abstrakt.' },
     { text: '<strong>Herr Lange, 75 J.</strong>, schwerst sehbehindert, hört aber gut. Kognitiv unauffällig.', expected: ['NRS', 'VRS'], also: [], explain: 'Visuelle Skalen (VAS, Smiley) scheiden aus. <strong>NRS verbal</strong> („auf einer Skala 0 bis 10…") oder <strong>VRS</strong> mit Wortabstufungen funktionieren akustisch.' }
   ];
@@ -687,13 +700,13 @@ if ('serviceWorker' in navigator) {
       text: 'Was <strong>verstärkt</strong> den Schmerz? Was <strong>lindert</strong> ihn? Bewegung, Ruhe, Wärme, Kälte, bestimmte Positionen, Medikamente? Beispielfrage: „Wodurch wird es schlimmer, wodurch besser?"' },
     { abbr: 'Q', name: 'Quality',
       tag: 'Schmerzcharakter',
-      text: 'Wie <strong>fühlt sich</strong> der Schmerz an? Stechend, brennend, drückend, krampfartig, dumpf, ziehend, pulsierend? Beispielfrage: „Können Sie den Schmerz beschreiben — wie fühlt er sich an?"' },
+      text: 'Wie <strong>fühlt sich</strong> der Schmerz an? Stechend, brennend, drückend, krampfartig, dumpf, ziehend, pulsierend? Beispielfrage: „Können Sie den Schmerz beschreiben – wie fühlt er sich an?"' },
     { abbr: 'R', name: 'Region / Radiation',
       tag: 'Lokalisation & Ausstrahlung',
       text: 'Wo genau ist der Schmerz? <strong>Strahlt er aus</strong>? Beispielfrage: „Zeigen Sie mir die Stelle, wo es am schlimmsten ist. Strahlt der Schmerz irgendwohin?"' },
     { abbr: 'S', name: 'Severity',
       tag: 'Stärke',
-      text: 'Wie <strong>stark</strong> ist der Schmerz? Bewertung mit der gewählten Skala (NRS, VRS, Smiley etc.). Beispielfrage: „Auf einer Skala von 0 bis 10 — wo liegen Sie?"' },
+      text: 'Wie <strong>stark</strong> ist der Schmerz? Bewertung mit der gewählten Skala (NRS, VRS, Smiley etc.). Beispielfrage: „Auf einer Skala von 0 bis 10 – wo liegen Sie?"' },
     { abbr: 'T', name: 'Time / Timing',
       tag: 'Zeitlicher Verlauf',
       text: 'Wie <strong>lange</strong> dauert der Schmerz? <strong>Konstant</strong> oder <strong>wechselnd</strong>? Tageszeit-abhängig? Beispielfrage: „Ist es ein Dauerschmerz oder kommt er in Wellen? Schlimmer am Morgen oder abends?"' }
@@ -701,50 +714,50 @@ if ('serviceWorker' in navigator) {
 
   // OPQRST-Test: Patientenaussagen → richtiger Buchstabe
   const OPQRST_CASES = [
-    { text: '„<em>Seit gestern Abend habe ich diese Bauchschmerzen.</em>"', expected: 'O', explain: '<strong>O — Onset.</strong> Die Aussage beschreibt, wann der Schmerz angefangen hat.' },
-    { text: '„<em>Es fühlt sich krampfartig an, wie ein Ziehen.</em>"', expected: 'Q', explain: '<strong>Q — Quality.</strong> „Krampfartig" beschreibt den Schmerzcharakter (Qualität).' },
-    { text: '„<em>Auf der Skala etwa eine 7 von 10.</em>"', expected: 'S', explain: '<strong>S — Severity.</strong> Eine Zahl auf der NRS gibt die Schmerzstärke an.' },
-    { text: '„<em>Hauptsächlich um den Bauchnabel herum.</em>"', expected: 'R', explain: '<strong>R — Region.</strong> Die Aussage gibt die Lokalisation des Schmerzes an.' },
-    { text: '„<em>Wärme hilft, aber kalte Speisen verschlimmern es.</em>"', expected: 'P', explain: '<strong>P — Provocation/Palliation.</strong> Faktoren, die den Schmerz beeinflussen (lindern oder verstärken).' },
-    { text: '„<em>Es kommt in Wellen, alle 5 bis 10 Minuten.</em>"', expected: 'T', explain: '<strong>T — Time/Timing.</strong> Beschreibt den zeitlichen Verlauf — wellenförmig in Intervallen.' },
-    { text: '„<em>Vor einer Stunde plötzlich angefangen.</em>"', expected: 'O', explain: '<strong>O — Onset.</strong> Beginn des Schmerzes (vor einer Stunde) und Charakter (plötzlich).' },
-    { text: '„<em>Drückend, wie ein Stein auf der Brust.</em>"', expected: 'Q', explain: '<strong>Q — Quality.</strong> Beschreibung des Schmerzcharakters (drückend).' },
-    { text: '„<em>Strahlt in den linken Arm aus.</em>"', expected: 'R', explain: '<strong>R — Radiation.</strong> Ausstrahlung in eine andere Körperregion.' },
-    { text: '„<em>Bei jeder Anstrengung wird es schlimmer.</em>"', expected: 'P', explain: '<strong>P — Provocation.</strong> Belastung als verstärkender Faktor.' },
-    { text: '„<em>Der Schmerz ist konstant, geht nicht weg.</em>"', expected: 'T', explain: '<strong>T — Time.</strong> Beschreibt den Verlauf — konstant statt wellenförmig.' },
-    { text: '„<em>8 von 10 — kaum auszuhalten.</em>"', expected: 'S', explain: '<strong>S — Severity.</strong> Numerische Angabe der Schmerzstärke.' }
+    { text: '„<em>Seit gestern Abend habe ich diese Bauchschmerzen.</em>"', expected: 'O', explain: '<strong>O – Onset.</strong> Die Aussage beschreibt, wann der Schmerz angefangen hat.' },
+    { text: '„<em>Es fühlt sich krampfartig an, wie ein Ziehen.</em>"', expected: 'Q', explain: '<strong>Q – Quality.</strong> „Krampfartig" beschreibt den Schmerzcharakter (Qualität).' },
+    { text: '„<em>Auf der Skala etwa eine 7 von 10.</em>"', expected: 'S', explain: '<strong>S – Severity.</strong> Eine Zahl auf der NRS gibt die Schmerzstärke an.' },
+    { text: '„<em>Hauptsächlich um den Bauchnabel herum.</em>"', expected: 'R', explain: '<strong>R – Region.</strong> Die Aussage gibt die Lokalisation des Schmerzes an.' },
+    { text: '„<em>Wärme hilft, aber kalte Speisen verschlimmern es.</em>"', expected: 'P', explain: '<strong>P – Provocation/Palliation.</strong> Faktoren, die den Schmerz beeinflussen (lindern oder verstärken).' },
+    { text: '„<em>Es kommt in Wellen, alle 5 bis 10 Minuten.</em>"', expected: 'T', explain: '<strong>T – Time/Timing.</strong> Beschreibt den zeitlichen Verlauf – wellenförmig in Intervallen.' },
+    { text: '„<em>Vor einer Stunde plötzlich angefangen.</em>"', expected: 'O', explain: '<strong>O – Onset.</strong> Beginn des Schmerzes (vor einer Stunde) und Charakter (plötzlich).' },
+    { text: '„<em>Drückend, wie ein Stein auf der Brust.</em>"', expected: 'Q', explain: '<strong>Q – Quality.</strong> Beschreibung des Schmerzcharakters (drückend).' },
+    { text: '„<em>Strahlt in den linken Arm aus.</em>"', expected: 'R', explain: '<strong>R – Radiation.</strong> Ausstrahlung in eine andere Körperregion.' },
+    { text: '„<em>Bei jeder Anstrengung wird es schlimmer.</em>"', expected: 'P', explain: '<strong>P – Provocation.</strong> Belastung als verstärkender Faktor.' },
+    { text: '„<em>Der Schmerz ist konstant, geht nicht weg.</em>"', expected: 'T', explain: '<strong>T – Time.</strong> Beschreibt den Verlauf – konstant statt wellenförmig.' },
+    { text: '„<em>8 von 10 – kaum auszuhalten.</em>"', expected: 'S', explain: '<strong>S – Severity.</strong> Numerische Angabe der Schmerzstärke.' }
   ];
 
   // Modul 3: WHO-STUFENSCHEMA
   const WHO_INFO = [
     { abbr: 'G', name: 'Grundregeln', learnOnly: true,
       tag: 'by mouth · by the clock · by the ladder',
-      text: '<strong>By mouth:</strong> möglichst oral bzw. nichtinvasiv (z. B. transdermal). <strong>By the clock:</strong> Dauermedikation nach festem Zeitschema, damit der Wirkspiegel nicht abfällt — dazu eine <strong>schnell wirksame Bedarfsmedikation</strong> für Schmerzspitzen. <strong>By the ladder:</strong> nach Schmerzstärke vorgehen und jede Stufe erst ausdosieren. <strong>Stufe 2 und 3 nicht kombinieren</strong> — das bringt keine bessere Wirkung, nur mehr Nebenwirkungen. Bei Opioiden die <strong>Obstipationsprophylaxe ab Therapiebeginn</strong> einplanen. Das Schema wurde ursprünglich für Tumorschmerz entwickelt. Die WHO führt das Stufenschema seit 2019 nur noch als Orientierung im Anhang, und die S3-Leitlinie Palliativmedizin lässt bei mittelstarken Tumorschmerzen alternativ niedrig dosierte starke Opioide zu.' },
-    { abbr: '1', name: 'Stufe 1 — Nicht-Opioid-Analgetika',
+      text: '<strong>By mouth:</strong> möglichst oral bzw. nichtinvasiv (z. B. transdermal). <strong>By the clock:</strong> Dauermedikation nach festem Zeitschema, damit der Wirkspiegel nicht abfällt – dazu eine <strong>schnell wirksame Bedarfsmedikation</strong> für Schmerzspitzen. <strong>By the ladder:</strong> nach Schmerzstärke vorgehen und jede Stufe erst ausdosieren. <strong>Stufe 2 und 3 nicht kombinieren</strong> – das bringt keine bessere Wirkung, nur mehr Nebenwirkungen. Bei Opioiden die <strong>Obstipationsprophylaxe ab Therapiebeginn</strong> einplanen. Das Schema wurde ursprünglich für Tumorschmerz entwickelt. Die WHO führt das Stufenschema seit 2019 nur noch als Orientierung im Anhang, und die S3-Leitlinie Palliativmedizin lässt bei mittelstarken Tumorschmerzen alternativ niedrig dosierte starke Opioide zu.' },
+    { abbr: '1', name: 'Stufe 1 – Nicht-Opioid-Analgetika',
       tag: 'leichter bis mittlerer Schmerz',
-      text: '<strong>Paracetamol, Ibuprofen, Diclofenac, Metamizol, ASS</strong> — bei leichten bis mittleren Schmerzen. Vorteil: gut verträglich, keine Abhängigkeit. Nachteil: Maximaldosis begrenzt, NSAR können Magen, Niere, Herz belasten.' },
-    { abbr: '2', name: 'Stufe 2 — Schwache Opioide + Nicht-Opioid',
+      text: '<strong>Paracetamol, Ibuprofen, Diclofenac, Metamizol, ASS</strong> – bei leichten bis mittleren Schmerzen. Vorteil: gut verträglich, keine Abhängigkeit. Nachteil: Maximaldosis begrenzt, NSAR können Magen, Niere, Herz belasten.' },
+    { abbr: '2', name: 'Stufe 2 – Schwache Opioide + Nicht-Opioid',
       tag: 'mittlerer bis starker Schmerz',
-      text: '<strong>Tramadol, Tilidin/Naloxon</strong> — meist kombiniert mit einem Nicht-Opioid der Stufe 1. Bei mittelstarken Schmerzen oder wenn Stufe 1 trotz ausreichender Dosis nicht reicht. Die Wirkungen ergänzen sich.' },
-    { abbr: '3', name: 'Stufe 3 — Starke Opioide, ggf. + Nicht-Opioid',
+      text: '<strong>Tramadol, Tilidin/Naloxon</strong> – meist kombiniert mit einem Nicht-Opioid der Stufe 1. Bei mittelstarken Schmerzen oder wenn Stufe 1 trotz ausreichender Dosis nicht reicht. Die Wirkungen ergänzen sich.' },
+    { abbr: '3', name: 'Stufe 3 – Starke Opioide, ggf. + Nicht-Opioid',
       tag: 'starker bis stärkster Schmerz',
-      text: '<strong>Morphin, Oxycodon, Hydromorphon, Fentanyl, Buprenorphin</strong> — ggf. kombiniert mit einem Nicht-Opioid. Bei starken bis stärksten Schmerzen, z. B. Tumorschmerz. Wichtig: <strong>Kein schwaches Opioid (Stufe 2) mit einem starken (Stufe 3) kombinieren</strong> — das bringt keine bessere Wirkung, nur mehr Nebenwirkungen. BtM-pflichtig. Achte auf Atemdepression und Sedierung und beginne die Obstipationsprophylaxe gleich zu Therapiebeginn.' },
+      text: '<strong>Morphin, Oxycodon, Hydromorphon, Fentanyl, Buprenorphin</strong> – ggf. kombiniert mit einem Nicht-Opioid. Bei starken bis stärksten Schmerzen, z. B. Tumorschmerz. Wichtig: <strong>Kein schwaches Opioid (Stufe 2) mit einem starken (Stufe 3) kombinieren</strong> – das bringt keine bessere Wirkung, nur mehr Nebenwirkungen. BtM-pflichtig. Achte auf Atemdepression und Sedierung und beginne die Obstipationsprophylaxe gleich zu Therapiebeginn.' },
     { abbr: 'A', name: 'Adjuvanzien (alle Stufen)',
       tag: 'spezielle Schmerzformen',
       text: '<strong>Antikonvulsiva</strong> (Pregabalin, Gabapentin) und <strong>Antidepressiva</strong> (Amitriptylin, Duloxetin) bei neuropathischem Schmerz. <strong>Kortikosteroide</strong> (Dexamethason) bei Schwellung oder Ödem, z. B. bei Tumorschmerz. <strong>Bisphosphonate</strong> bei Knochenschmerz durch Metastasen oder Osteoporose. Sie können auf jeder Stufe zusätzlich gegeben werden. Davon zu unterscheiden sind Begleitmedikamente gegen Nebenwirkungen, z. B. Laxanzien und Antiemetika.' }
   ];
 
   const WHO_CASES = [
-    { text: '<strong>Junge Frau</strong> mit gelegentlichen, leichten Spannungskopfschmerzen.', expected: '1', explain: '<strong>Stufe 1</strong> — leichte Schmerzen sind die Domäne von Nicht-Opioiden (Paracetamol, Ibuprofen).' },
-    { text: '<strong>Tumorpatient</strong> mit anhaltenden, mittelstarken Schmerzen trotz dauerhafter Paracetamol-Gabe.', expected: '2', explain: '<strong>Stufe 2</strong> — wenn Stufe 1 ausgeschöpft ist und der Schmerz weiter besteht, wird auf schwache Opioide (Tramadol) eskaliert. Das Paracetamol wird beibehalten.' },
-    { text: '<strong>Tumorpatient</strong> mit Knochenmetastasen, starke Schmerzen trotz Tramadol-Höchstdosis.', expected: '3', explain: '<strong>Stufe 3</strong> — starkes Opioid (Morphin, Fentanyl) ist hier indiziert. Das Tramadol wird dabei abgesetzt, weil Stufe 2 und 3 nicht kombiniert werden. Das Nicht-Opioid bleibt zur Basis-Analgesie, und bei Knochenschmerz kann ein Adjuvans dazukommen (z. B. ein Bisphosphonat).' },
-    { text: 'Patient mit <strong>brennenden, kribbelnden Schmerzen</strong> nach Gürtelrose, mittelstarke Intensität.', expected: 'A', explain: '<strong>Adjuvans!</strong> Brennend-kribbelnde Schmerzen sind neuropathisch — hier wirkt ein <strong>Antikonvulsivum</strong> (Pregabalin/Gabapentin) gezielter als ein klassisches Analgetikum. Kombinierbar mit Stufe 1.' },
-    { text: '<strong>Postoperativ</strong> nach großer Bauch-OP, akut sehr starke Schmerzen.', expected: '3', explain: '<strong>Stufe 3</strong> — bei akut sehr starken Schmerzen startest du nicht bei Stufe 1, sondern direkt mit einem starken Opioid, das nach Wirkung titriert wird (z. B. PCA-Pumpe mit Piritramid oder Morphin). Nach großen Bauch-OPs kommt oft ein Regionalverfahren dazu (z. B. Periduralkatheter). Mit abnehmendem Schmerz wird die Therapie stufenweise reduziert.' },
-    { text: '<strong>Akuter Migräneanfall</strong> mit starken Kopfschmerzen, Photophobie, Übelkeit.', expected: '1', explain: '<strong>Stufe 1</strong> — Migräne wird primär mit Nicht-Opioiden (ASS, Ibuprofen) oder Migräne-spezifisch mit Triptanen behandelt. Opioide sind bei Migräne nicht indiziert (Risiko Medikamentenkopfschmerz).' },
-    { text: 'Patientin nach <strong>Knie-OP</strong>, trotz regelmäßiger Ibuprofen-Gabe in voller Dosis weiterhin mittelstarke Schmerzen (NRS 5 bei Bewegung).', expected: '2', explain: '<strong>Stufe 2</strong> — Stufe 1 ist ausgeschöpft, also kommt ein schwaches Opioid (z. B. Tramadol) hinzu. Das Nicht-Opioid bleibt meist dabei. Reicht auch das nicht, wird das schwache gegen ein starkes Opioid getauscht — nicht beide kombinieren.' },
-    { text: '<strong>Älterer Mann</strong> mit chronischen, mittelstarken Rückenschmerzen, Nieren­insuffizienz.', expected: '1', explain: '<strong>Stufe 1</strong> — aber Vorsicht bei NSAR wegen Niereninsuffizienz. Hier wäre Paracetamol oder Metamizol die bessere Wahl. Bei Nichtansprechen Stufe 2.' },
-    { text: 'Patientin mit <strong>diabetischer Polyneuropathie</strong>, brennende Fußschmerzen, deutlich beeinträchtigend.', expected: 'A', explain: '<strong>Adjuvans</strong> erforderlich — neuropathischer Schmerz spricht oft schlecht auf klassische Analgetika an. Erstwahl: Pregabalin oder Duloxetin (Antidepressivum).' },
-    { text: '<strong>Hospizpatient</strong> mit Tumorschmerzen, akute Knochenschmerz-Krise mit starken Schmerzen.', expected: '3', explain: '<strong>Stufe 3</strong> — bei starken Tumorschmerzen beginnt man in der Palliativversorgung meist direkt mit einem starken Opioid. In der akuten Krise braucht er schnell wirksame Hilfe: eine <strong>schnell wirksame Bedarfsmedikation</strong> (schnell freisetzendes Opioid nach Anordnung), und die Dauertherapie wird angepasst. Adjuvanzien (z. B. Kortikoid, Bisphosphonat) ergänzen die Behandlung, wirken aber nicht sofort.' }
+    { text: '<strong>Junge Frau</strong> mit gelegentlichen, leichten Spannungskopfschmerzen.', expected: '1', explain: '<strong>Stufe 1</strong> – leichte Schmerzen sind die Domäne von Nicht-Opioiden (Paracetamol, Ibuprofen).' },
+    { text: '<strong>Tumorpatient</strong> mit anhaltenden, mittelstarken Schmerzen trotz dauerhafter Paracetamol-Gabe.', expected: '2', explain: '<strong>Stufe 2</strong> – wenn Stufe 1 ausgeschöpft ist und der Schmerz weiter besteht, wird auf schwache Opioide (Tramadol) eskaliert. Das Paracetamol wird beibehalten.' },
+    { text: '<strong>Tumorpatient</strong> mit Knochenmetastasen, starke Schmerzen trotz Tramadol-Höchstdosis.', expected: '3', explain: '<strong>Stufe 3</strong> – starkes Opioid (Morphin, Fentanyl) ist hier indiziert. Das Tramadol wird dabei abgesetzt, weil Stufe 2 und 3 nicht kombiniert werden. Das Nicht-Opioid bleibt zur Basis-Analgesie, und bei Knochenschmerz kann ein Adjuvans dazukommen (z. B. ein Bisphosphonat).' },
+    { text: 'Patient mit <strong>brennenden, kribbelnden Schmerzen</strong> nach Gürtelrose, mittelstarke Intensität.', expected: 'A', explain: '<strong>Adjuvans!</strong> Brennend-kribbelnde Schmerzen sind neuropathisch – hier wirkt ein <strong>Antikonvulsivum</strong> (Pregabalin/Gabapentin) gezielter als ein klassisches Analgetikum. Kombinierbar mit Stufe 1.' },
+    { text: '<strong>Postoperativ</strong> nach großer Bauch-OP, akut sehr starke Schmerzen.', expected: '3', explain: '<strong>Stufe 3</strong> – bei akut sehr starken Schmerzen startest du nicht bei Stufe 1, sondern direkt mit einem starken Opioid, das nach Wirkung titriert wird (z. B. PCA-Pumpe mit Piritramid oder Morphin). Nach großen Bauch-OPs kommt oft ein Regionalverfahren dazu (z. B. Periduralkatheter). Mit abnehmendem Schmerz wird die Therapie stufenweise reduziert.' },
+    { text: '<strong>Akuter Migräneanfall</strong> mit starken Kopfschmerzen, Photophobie, Übelkeit.', expected: '1', explain: '<strong>Stufe 1</strong> – Migräne wird primär mit Nicht-Opioiden (ASS, Ibuprofen) oder Migräne-spezifisch mit Triptanen behandelt. Opioide sind bei Migräne nicht indiziert (Risiko Medikamentenkopfschmerz).' },
+    { text: 'Patientin nach <strong>Knie-OP</strong>, trotz regelmäßiger Ibuprofen-Gabe in voller Dosis weiterhin mittelstarke Schmerzen (NRS 5 bei Bewegung).', expected: '2', explain: '<strong>Stufe 2</strong> – Stufe 1 ist ausgeschöpft, also kommt ein schwaches Opioid (z. B. Tramadol) hinzu. Das Nicht-Opioid bleibt meist dabei. Reicht auch das nicht, wird das schwache gegen ein starkes Opioid getauscht – nicht beide kombinieren.' },
+    { text: '<strong>Älterer Mann</strong> mit chronischen, mittelstarken Rückenschmerzen, Nieren­insuffizienz.', expected: '1', explain: '<strong>Stufe 1</strong> – aber Vorsicht bei NSAR wegen Niereninsuffizienz. Hier wäre Paracetamol oder Metamizol die bessere Wahl. Bei Nichtansprechen Stufe 2.' },
+    { text: 'Patientin mit <strong>diabetischer Polyneuropathie</strong>, brennende Fußschmerzen, deutlich beeinträchtigend.', expected: 'A', explain: '<strong>Adjuvans</strong> erforderlich – neuropathischer Schmerz spricht oft schlecht auf klassische Analgetika an. Erstwahl: Pregabalin oder Duloxetin (Antidepressivum).' },
+    { text: '<strong>Hospizpatient</strong> mit Tumorschmerzen, akute Knochenschmerz-Krise mit starken Schmerzen.', expected: '3', explain: '<strong>Stufe 3</strong> – bei starken Tumorschmerzen beginnt man in der Palliativversorgung meist direkt mit einem starken Opioid. In der akuten Krise braucht er schnell wirksame Hilfe: eine <strong>schnell wirksame Bedarfsmedikation</strong> (schnell freisetzendes Opioid nach Anordnung), und die Dauertherapie wird angepasst. Adjuvanzien (z. B. Kortikoid, Bisphosphonat) ergänzen die Behandlung, wirken aber nicht sofort.' }
   ];
 
   // ===== State =====
@@ -891,12 +904,12 @@ if ('serviceWorker' in navigator) {
 
   function tryHint(abbr) {
     const hints = {
-      'NRS':  'Du fragst die Patient*in: <strong>„Auf einer Skala von 0 bis 10 — wo liegen Sie?"</strong> Frag getrennt nach Ruhe und Bewegung. Tippe selbst eine Zahl an.',
+      'NRS':  'Du fragst die Patient*in: <strong>„Auf einer Skala von 0 bis 10 – wo liegen Sie?"</strong> Frag getrennt nach Ruhe und Bewegung. Tippe selbst eine Zahl an.',
       'VAS':  'Vorderseite ohne Zahlen für die Patient*in, Rückseite mit Skala für die Pflegekraft. <strong>Schiebe den Punkt</strong> und sieh, was die Pflegekraft hinten abliest.',
-      'VRS':  'Du fragst: <strong>„Wie stark sind Ihre Schmerzen — keine, leichte, mäßige, starke oder sehr starke?"</strong> Wähle ein Wort.',
+      'VRS':  'Du fragst: <strong>„Wie stark sind Ihre Schmerzen – keine, leichte, mäßige, starke oder sehr starke?"</strong> Wähle ein Wort.',
       'FPS':  'Sechs Gesichter von entspannt bis stark schmerzverzerrt. Frage nach <strong>Schmerz</strong>, nicht nach Stimmung. Tippe ein Gesicht.',
-      'BESD': 'Beobachtung 2 Min. in Ruhe oder bei Pflege. Bewerte jedes der 5 Items mit 0/1/2. Die Summe zeigt, ob Schmerz wahrscheinlich ist — nicht, wie stark er ist.',
-      'KUSS': 'Beobachte das Kind 15 Sek. — bewerte 5 Items mit 0/1/2. <strong>Ab 4 Punkten</strong> ist eine analgetische Therapie notwendig.'
+      'BESD': 'Beobachtung 2 Min. in Ruhe oder bei Pflege. Bewerte jedes der 5 Items mit 0/1/2. Die Summe zeigt, ob Schmerz wahrscheinlich ist – nicht, wie stark er ist.',
+      'KUSS': 'Beobachte das Kind 15 Sek. – bewerte 5 Items mit 0/1/2. <strong>Ab 4 Punkten</strong> ist eine analgetische Therapie notwendig.'
     };
     return hints[abbr] || '';
   }
@@ -908,9 +921,9 @@ if ('serviceWorker' in navigator) {
   }
   function nrsInterp(n) {
     if (n === 0) return 'Kein Schmerz.';
-    if (n <= 3) return 'Leichter Schmerz — frag nach, ob er für die Person akzeptabel ist. Liegt er unter der vereinbarten Interventionsgrenze: weiter beobachten, nicht-medikamentöse Maßnahmen anbieten.';
-    if (n <= 6) return 'Mittelstarker Schmerz — oft ist die individuell vereinbarte Interventionsgrenze erreicht (Orientierung: > 3 in Ruhe, > 4 bei Bewegung). Prüfe den Behandlungsbedarf, gib die angeordnete Bedarfsmedikation bzw. informiere die Ärztin oder den Arzt und schätze danach erneut ein.';
-    return 'Starker Schmerz — handle zügig: Bedarfsmedikation nach Anordnung, Ärztin oder Arzt informieren, Ursache klären (z. B. Komplikation), Wirkung engmaschig kontrollieren.';
+    if (n <= 3) return 'Leichter Schmerz – frag nach, ob er für die Person akzeptabel ist. Liegt er unter der vereinbarten Interventionsgrenze: weiter beobachten, nicht-medikamentöse Maßnahmen anbieten.';
+    if (n <= 6) return 'Mittelstarker Schmerz – oft ist die individuell vereinbarte Interventionsgrenze erreicht (Orientierung: > 3 in Ruhe, > 4 bei Bewegung). Prüfe den Behandlungsbedarf, gib die angeordnete Bedarfsmedikation bzw. informiere die Ärztin oder den Arzt und schätze danach erneut ein.';
+    return 'Starker Schmerz – handle zügig: Bedarfsmedikation nach Anordnung, Ärztin oder Arzt informieren, Ursache klären (z. B. Komplikation), Wirkung engmaschig kontrollieren.';
   }
   function mountNRS() {
     const z = document.querySelector('[data-zone="NRS"]'); if (!z) return;
@@ -1088,12 +1101,12 @@ if ('serviceWorker' in navigator) {
     const z = document.querySelector('[data-zone="FPS"]'); if (!z) return;
     const vals = [0, 2, 4, 6, 8, 10];
     const interps = [
-      'Kein Schmerz — Kind wirkt entspannt.',
-      'Leichter Schmerz — nachfragen, ob er gut auszuhalten ist; Ablenkung und Nähe der Eltern anbieten.',
-      'Hinweis auf mittelstarken Schmerz — nachfragen, Maßnahme erwägen.',
-      'Mittelstarker bis starker Schmerz — analgetische Therapie nach Anordnung, Wirkung kontrollieren.',
-      'Starker Schmerz — Bedarfsmedikation nach Anordnung, Ärztin oder Arzt informieren, Wirkung engmaschig kontrollieren.',
-      'Stärkster vorstellbarer Schmerz — sofort handeln: Bedarfsmedikation nach Anordnung, Ärztin oder Arzt informieren, Ursache klären.'
+      'Kein Schmerz – Kind wirkt entspannt.',
+      'Leichter Schmerz – nachfragen, ob er gut auszuhalten ist; Ablenkung und Nähe der Eltern anbieten.',
+      'Hinweis auf mittelstarken Schmerz – nachfragen, Maßnahme erwägen.',
+      'Mittelstarker bis starker Schmerz – analgetische Therapie nach Anordnung, Wirkung kontrollieren.',
+      'Starker Schmerz – Bedarfsmedikation nach Anordnung, Ärztin oder Arzt informieren, Wirkung engmaschig kontrollieren.',
+      'Stärkster vorstellbarer Schmerz – sofort handeln: Bedarfsmedikation nach Anordnung, Ärztin oder Arzt informieren, Ursache klären.'
     ];
     let row = '';
     for (let i = 0; i < 6; i++) {
@@ -1173,16 +1186,16 @@ if ('serviceWorker' in navigator) {
   ];
   function besdInterp(s, count, total) {
     if (count < total) return `Noch ${total - count} von ${total} Items unbewertet.`;
-    if (s === 0) return 'Keine erkennbaren Schmerzzeichen — schließt Schmerz nicht aus.';
-    if (s === 1) return 'Einzelnes Schmerzzeichen — als Referenz festhalten, Verlauf beobachten.';
-    return 'Schmerz wahrscheinlich — Ursache klären, Maßnahme einleiten, nach 30–60 Minuten erneut einschätzen.';
+    if (s === 0) return 'Keine erkennbaren Schmerzzeichen – schließt Schmerz nicht aus.';
+    if (s === 1) return 'Einzelnes Schmerzzeichen – als Referenz festhalten, Verlauf beobachten.';
+    return 'Schmerz wahrscheinlich – Ursache klären, Maßnahme einleiten, nach 30–60 Minuten erneut einschätzen.';
   }
   function kussInterp(s, count, total) {
     if (count < total) return `Noch ${total - count} von ${total} Items unbewertet.`;
-    const hinweis = ' Die KUSS misst Unbehagen — das kann auch andere Ursachen haben (z. B. Hunger, nasse Windel).';
-    if (s < 4) return 'Unter der Therapieschwelle (ab 4 Punkten) — laut Score kein Analgetikabedarf. Beobachte in festen Abständen erneut.' + hinweis;
-    if (s <= 6) return 'Therapieschwelle erreicht (≥ 4 Punkte) — eine analgetische Therapie ist notwendig.' + hinweis;
-    return 'Hoher Wert — dringend analgetisch behandeln und die Wirkung engmaschig kontrollieren.' + hinweis;
+    const hinweis = ' Die KUSS misst Unbehagen – das kann auch andere Ursachen haben (z. B. Hunger, nasse Windel).';
+    if (s < 4) return 'Unter der Therapieschwelle (ab 4 Punkten) – laut Score kein Analgetikabedarf. Beobachte in festen Abständen erneut.' + hinweis;
+    if (s <= 6) return 'Therapieschwelle erreicht (≥ 4 Punkte) – eine analgetische Therapie ist notwendig.' + hinweis;
+    return 'Hoher Wert – dringend analgetisch behandeln und die Wirkung engmaschig kontrollieren.' + hinweis;
   }
   function mountScore(abbr, items, interpFn, levelFn) {
     const z = document.querySelector(`[data-zone="${abbr}"]`); if (!z) return;
@@ -1200,7 +1213,7 @@ if ('serviceWorker' in navigator) {
       </div>
     `).join('');
     z.innerHTML = `
-      <p class="try-prompt">Probieren — Bewertungsbogen</p>
+      <p class="try-prompt">Probieren – Bewertungsbogen</p>
       ${itemsHTML}
       <button class="try-reveal" data-reveal hidden type="button">${ICON.chart}Auswertung anzeigen</button>
       <div class="result-mini" data-out hidden style="margin-top:14px;"></div>
@@ -1294,7 +1307,7 @@ if ('serviceWorker' in navigator) {
       optionsHTML = WHO_INFO.filter(w => !w.learnOnly).map(w => `
         <button class="opt-btn" data-key="${w.abbr}" type="button">
           <span class="opt-abbr">${w.abbr}</span>
-          <span class="opt-name">${w.name.split(' — ')[0]}</span>
+          <span class="opt-name">${w.name.split(' – ')[0]}</span>
         </button>
       `).join('');
     }
@@ -1448,10 +1461,10 @@ if ('serviceWorker' in navigator) {
   function renderEnd(maxQuestions) {
     const pct = Math.round((quizScore / maxQuestions) * 100);
     let rating;
-    if (pct === 100) rating = 'Perfekt — alle Fälle korrekt zugeordnet';
-    else if (pct >= 80) rating = 'Sehr gut — die Logik sitzt';
-    else if (pct >= 60) rating = 'Gut — wiederhole im Lern-Modus';
-    else rating = 'Übung lohnt sich — schau die Lerninhalte nochmal durch';
+    if (pct === 100) rating = 'Perfekt – alle Fälle korrekt zugeordnet';
+    else if (pct >= 80) rating = 'Sehr gut – die Logik sitzt';
+    else if (pct >= 60) rating = 'Gut – wiederhole im Lern-Modus';
+    else rating = 'Übung lohnt sich – schau die Lerninhalte nochmal durch';
 
     // erster Test abgeschlossen: Einstiegshinweis künftig ausblenden
     lsSet('sz-seen', '1');
